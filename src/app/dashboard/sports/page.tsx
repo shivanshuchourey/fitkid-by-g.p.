@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import { Trophy, PlayCircle, Star, Target, ChevronDown } from "lucide-react";
+import { Trophy, PlayCircle, Star, Target, ChevronDown, Zap, BarChart } from "lucide-react";
 import Link from "next/link";
 import React, { useState } from "react";
 import {
