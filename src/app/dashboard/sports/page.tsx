@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import { Trophy, PlayCircle, Star, Target, ChevronDown, Zap, BarChart } from "lucide-react";
+import { Trophy, PlayCircle, Star, Target, Zap, BarChart, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import React, { useState } from "react";
 import {
@@ -29,14 +29,12 @@ import {
 
 
 const allSports = [
-    "All Sports", "Soccer", "Basketball", "Cricket", "Field Hockey", "Volleyball", "Baseball", "American Football", "Rugby", "Ice Hockey", "Handball", "Lacrosse", "Netball", "Polo", "Swimming", "Diving", "Water Polo", "Artistic Swimming", "Sailing", "Surfing", "Ice Skating", "Skiing", "Snowboarding", "Curling", "Boxing", "Judo", "Taekwondo", "Fencing", "Wrestling", "Karate", "MMA", "Tennis", "Badminton", "Table Tennis", "Squash", "Cycling", "Gymnastics", "Equestrian", "Archery", "Shooting", "Golf", "Weightlifting", "Chess", "Rock Climbing", "Triathlon", "Billiards", "Bowling", "Disc Golf", "Kabaddi", "Kho Kho", "Sepak Takraw", "Korfball", "Roller Skating", "Skateboarding", "Cheerleading", "Dance", "eSports", "Parkour", "Ultimate Frisbee",
-    "Aikido", "Alpine Skiing", "Arm Wrestling", "Australian Rules Football", "Auto Racing", "Bandy", "Bare-knuckle boxing", "Biathlon", "Bobsleigh", "Bodybuilding", "Bossaball", "Boules", "Bridge", "Canoeing", "Capoeira", "Competitive Eating", "Cornhole", "Cross-country Skiing", "Darts", "Dodgeball", "Dragon Boat Racing", "Drone Racing", "Endurance Racing (Motorsport)", "Figure Skating", "Fishing", "Flag Football", "Floorball", "Foosball", "Freestyle Skiing", "Futsal", "Gaelic Football", "Grappling", "Hang Gliding", "Horse Racing", "Hurling", "Hydroplane Racing", "Indoor Cricket", "Indoor Soccer", "Inline Hockey", "Jai Alai", "Jet Ski Racing", "Jiu-Jitsu", "Kart Racing", "Kickball", "Kickboxing", "Kite Surfing", "Laser Tag", "Luge", "Marathon", "Modern Pentathlon", "Monster Truck Racing", "Motocross", "Motorcycle Racing", "Mountaineering", "Muay Thai", "Obstacle Course Racing", "Orienteering", "Paintball", "Paragliding", "Pétanque", "Pickleball", "Pigeon Racing", "Powerlifting", "Quidditch", "Racquetball", "Rallying (Motorsport)", "Rodeo", "Roller Derby", "Rowing", "Sambo", "Sandboarding", "Savate", "Shinty", "Shuffleboard", "Skeleton", "Ski Jumping", "Skimboarding", "Skydiving", "Snocross", "Snowmobile Racing", "Softball", "Speed Skating", "Sport Climbing", "Sport Fishing", "Stock Car Racing", "Strongman", "Sumo Wrestling", "Supermoto", "Tag", "Tchoukball", "Telemark Skiing", "Tent Pegging", "Tough Mudder", "Track Cycling", "Tug-of-War", "Wakeboarding", "Walking", "Wheelchair Basketball", "Wheelchair Rugby", "Windsurfing", "Woodchopping", "Yoga",
-    "Abseiling", "Adventure Racing", "Aerobatics", "Air Hockey", "Airsoft", "Angling", "Aquajogging", "Aquathlon", "Backgammon", "Ball Hockey", "Ballooning", "Banger Racing", "Barrel Racing", "Beach Volleyball", "Beagling", "Biathle", "Biribol", "BMX", "Boardercross", "Bocce", "Boccia", "Bodyboarding", "Boomerang", "Bouldering", "Bull Riding", "Camel Racing", "Canyoning", "Casting", "Checkers", "Clay Pigeon Shooting", "Combined Driving", "Competitive Dancing", "Criterium", "Croquet", "Cross-country Equestrian", "Cross-country Running", "Cyclo-cross", "Dancesport", "Demo Derby", "Dog Sledding", "Downhill Mountain Biking", "Drag Racing", "Dressage", "Duathlon", "Enduro", "Equestrian Vaulting", "Eventing", "Fast-pitch Softball", "Fell Running", "Field Archery", "Finnish Skittles", "Fistball", "Five-pin bowling", "Fly Fishing", "Formula One", "Freediving", "Gateball", "Giants Live", "Gliding", "Go", "Go-Karting", "Grasstrack", "Greco-Roman Wrestling", "Gridiron Football", "Gunspinning", "Hardcourt Bike Polo", "Highland Games", "Hillclimbing", "Horseball", "Horseshoe Pitching", "Hot Air Ballooning", "Hunting", "Ice Climbing", "Ice Cross Downhill", "Ice Speedway", "Ice Yachting", "Indoor Archery", "Indoor Netball", "Intercrosse", "Jukskei", "Jousting", "Jujutsu", "Kendo", "Kettlebell Sport", "Kin-Ball", "Kitesurfing", "Knife Throwing", "Kronum", "Krav Maga", "Lawn Bowls", "Lethwei", "Logrolling", "Longboarding", "Mahjong", "Malla-yuddha", "Mas-Wrestling", "Mega Ramp", "Minigolf", "Mixed Martial Arts", "Mountain Unicycling", "Newcomb Ball", "Nine-pin bowling", "Noodling", "Nordic Combined", "Novuss", "Off-road Racing", "Paddleboarding", "Padel", "Pankration", "Parachuting", "Parakiting", "Paramotoring", "Pesapallo", "Pitch and Putt", "Polocrosse", "Powerboat Racing", "Practical Shooting", "Prizefighting", "Pro Wrestling", "Pump-track Racing", "Race Walking", "Rafting", "Reining", "Ringette", "Rinkball", "Road Racing", "Rock-It-Ball", "Rollball", "Rounders", "Rowing (College)", "Russian Pyramid", "SCA Armored Combat", "Schwingen", "Scootering", "Sculling", "Sea Kayaking", "Shogi", "Shotokan", "Show Jumping", "Six-Man Football", "Skate-skiing", "Skating", "Skeet Shooting", "Skiboarding", "Skibobbing", "Skijoring", "Slopestyle", "Slot Car Racing", "Snooker", "Snowkiting", "Speed-ball", "Speedcubing", "Speedway", "Spongee", "Sport stacking", "Sports Acrobatics", "Springboard Diving", "Steeplechase", "Stool Ball", "Street Hockey", "Street luge", "Synchronized Skating", "Table Football", "Tetherball", "Throwball", "Thundercat Racing", "Tobogganing", "Torball", "Touring Car Racing", "Tower Running", "Trail Running", "Trapeze", "Truck Racing", "Tunnelling", "Unicycling", "Vajra-mushti", "Valtiching", "Varpa", "Vertical Wind Tunnel", "Vigoro", "Voltige", "Waboba", "Wake-skating", "Wallball", "Washer Pitching", "Welly Wanging", "Wheelchair Curling", "Wheelchair DanceSport", "Wheelchair Fencing", "Wheelchair Racing", "Wheelchair Tennis", "Whitewater Rafting", "Wiffleball", "Winter Guard", "Wire-fu", "Wushu", "Xare", "Xiangqi", "Yak Polo", "Yotsudama", "Zorbing", "Zui Quan"
+    "All Sports", "Cricket", "Football", "Hockey", "Kabaddi", "Basketball", "Volleyball", "Badminton", "Tennis", "Wrestling", "Boxing", "Athletics", "Archery", "Chess", "Table Tennis", "Shooting", "Gymnastics", "Rugby", "Squash", "Yoga", "Meditation", "Swimming"
 ];
 
 const videoLessons = [
   { sport: "Cricket", title: "Mastering the Cover Drive", image: "https://picsum.photos/seed/cricket/600/400", aiHint: "cricket batting" },
-  { sport: "Soccer", title: "Perfecting Your Free Kick", image: "https://picsum.photos/seed/football/600/400", aiHint: "soccer ball" },
+  { sport: "Football", title: "Perfecting Your Free Kick", image: "https://picsum.photos/seed/football/600/400", aiHint: "soccer ball" },
   { sport: "American Football", title: "Quarterback Passing Drills", image: "https://picsum.photos/seed/american-football/600/400", aiHint: "quarterback throwing" },
   { sport: "Swimming", title: "Freestyle Breathing Technique", image: "https://picsum.photos/seed/swimming/600/400", aiHint: "swimming lane" },
   { sport: "Yoga", title: "Beginner's Sun Salutation", image: "https://picsum.photos/seed/yoga/600/400", aiHint: "yoga pose" },
@@ -47,6 +45,7 @@ const videoLessons = [
   { sport: "Table Tennis", title: "Mastering the Forehand Topspin", image: "https://picsum.photos/seed/table-tennis/600/400", aiHint: "table tennis" },
   { sport: "Gymnastics", title: "Perfecting the Handstand", image: "https://picsum.photos/seed/handstand/600/400", aiHint: "gymnast handstand" },
   { sport: "Archery", title: "Proper Aiming Techniques", image: "https://picsum.photos/seed/archery-target/600/400", aiHint: "archery" },
+  { sport: "Meditation", title: "Guided Mindfulness Practice", image: "https://picsum.photos/seed/meditation/600/400", aiHint: "person meditating" },
 ];
 
 const leaderboard = [
@@ -61,7 +60,7 @@ const academies = [
     specialty: "Professional soccer training for all ages.",
     image: "https://picsum.photos/seed/soccer/600/400",
     aiHint: "soccer field",
-    sport: "Soccer"
+    sport: "Football"
   },
   {
     name: "Hoops Dynasty Basketball",
@@ -134,95 +133,32 @@ const academies = [
     sport: "Volleyball"
   },
   {
-    name: "Home Run Baseball Club",
-    specialty: "Pitching, hitting, and fielding fundamentals.",
-    image: "https://picsum.photos/seed/baseball/600/400",
-    aiHint: "baseball diamond",
-    sport: "Baseball"
+    name: "Stick Masters Hockey",
+    specialty: "Dribbling, passing, and shooting for hockey.",
+    image: "https://picsum.photos/seed/hockey/600/400",
+    aiHint: "hockey field",
+    sport: "Hockey",
   },
   {
-    name: "Cue Masters Billiards",
-    specialty: "Learn pool, snooker, and carrom.",
-    image: "https://picsum.photos/seed/billiards/600/400",
-    aiHint: "billiards table",
-    sport: "Billiards",
+    name: "Akhada Wrestling School",
+    specialty: "Traditional and modern wrestling techniques.",
+    image: "https://picsum.photos/seed/wrestling/600/400",
+    aiHint: "wrestling mat",
+    sport: "Wrestling",
   },
   {
-    name: "Strike City Bowling",
-    specialty: "Perfect your bowling technique.",
-    image: "https://picsum.photos/seed/bowling-alley/600/400",
-    aiHint: "bowling alley",
-    sport: "Bowling",
+    name: "Zen Yoga Studio",
+    specialty: "Hatha, Vinyasa, and Ashtanga yoga for all levels.",
+    image: "https://picsum.photos/seed/yoga-studio/600/400",
+    aiHint: "yoga class",
+    sport: "Yoga",
   },
   {
-    name: "Disc Dynasty",
-    specialty: "Master the art of disc golf.",
-    image: "https://picsum.photos/seed/disc-golf/600/400",
-    aiHint: "disc golf basket",
-    sport: "Disc Golf",
-  },
-  {
-    name: "Kabaddi Kings",
-    specialty: "Traditional Indian contact sport.",
-    image: "https://picsum.photos/seed/kabaddi/600/400",
-    aiHint: "kabaddi match",
-    sport: "Kabaddi",
-  },
-  {
-    name: "Kho Kho Champions",
-    specialty: "Master the traditional Indian sport of Kho Kho.",
-    image: "https://picsum.photos/seed/kho-kho/600/400",
-    aiHint: "kho kho game",
-    sport: "Kho Kho",
-  },
-  {
-    name: "Korfball United",
-    specialty: "Learn the unique mixed-gender sport of Korfball.",
-    image: "https://picsum.photos/seed/korfball/600/400",
-    aiHint: "korfball game",
-    sport: "Korfball",
-  },
-  {
-    name: "Skate Nation",
-    specialty: "Skateboarding and roller skating lessons.",
-    image: "https://picsum.photos/seed/skatepark/600/400",
-    aiHint: "skate park",
-    sport: "Skateboarding",
-  },
-  {
-    name: "Wave Riders Surfing",
-    specialty: "Learn to surf with the best.",
-    image: "https://picsum.photos/seed/surfing-wave/600/400",
-    aiHint: "surfer wave",
-    sport: "Surfing",
-  },
-  {
-    name: "Rugby Titans",
-    specialty: "Learn to play Rugby Union and League.",
-    image: "https://picsum.photos/seed/rugby-game/600/400",
-    aiHint: "rugby players",
-    sport: "Rugby",
-  },
-  {
-    name: "Spirit Cheerleading",
-    specialty: "Tumbling, stunting, and dance routines.",
-    image: "https://picsum.photos/seed/cheerleader/600/400",
-    aiHint: "cheerleader pom",
-    sport: "Cheerleading",
-  },
-  {
-    name: "Flow Freerunning",
-    specialty: "Learn the art of Parkour and Freerunning.",
-    image: "https://picsum.photos/seed/parkour/600/400",
-    aiHint: "parkour jump",
-    sport: "Parkour",
-  },
-  {
-    name: "eSports Legends Arena",
-    specialty: "Professional coaching for competitive gaming.",
-    image: "https://picsum.photos/seed/esports/600/400",
-    aiHint: "gaming setup",
-    sport: "eSports",
+    name: "Mindful Meditation Center",
+    specialty: "Guided meditation and mindfulness workshops.",
+    image: "https://picsum.photos/seed/meditation-room/600/400",
+    aiHint: "zen garden",
+    sport: "Meditation",
   },
 ];
 
