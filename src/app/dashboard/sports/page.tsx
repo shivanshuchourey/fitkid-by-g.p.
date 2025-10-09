@@ -37,6 +37,7 @@ const allSports = [
 const videoLessons = [
   { sport: "Cricket", title: "Mastering the Cover Drive", image: "https://picsum.photos/seed/cricket/600/400", aiHint: "cricket batting" },
   { sport: "Soccer", title: "Perfecting Your Free Kick", image: "https://picsum.photos/seed/football/600/400", aiHint: "soccer ball" },
+  { sport: "American Football", title: "Quarterback Passing Drills", image: "https://picsum.photos/seed/american-football/600/400", aiHint: "quarterback throwing" },
   { sport: "Swimming", title: "Freestyle Breathing Technique", image: "https://picsum.photos/seed/swimming/600/400", aiHint: "swimming lane" },
   { sport: "Yoga", title: "Beginner's Sun Salutation", image: "https://picsum.photos/seed/yoga/600/400", aiHint: "yoga pose" },
   { sport: "Badminton", title: "Advanced Smash Techniques", image: "https://picsum.photos/seed/badminton/600/400", aiHint: "badminton racket" },
@@ -103,6 +104,13 @@ const academies = [
     image: "https://picsum.photos/seed/cricket-pitch/600/400",
     aiHint: "cricket game",
     sport: "Cricket"
+  },
+   {
+    name: "Gridiron Giants Football",
+    specialty: "Learn the fundamentals of American Football.",
+    image: "https://picsum.photos/seed/american-football-field/600/400",
+    aiHint: "american football stadium",
+    sport: "American Football",
   },
   {
     name: "Shuttle Masters Badminton",
