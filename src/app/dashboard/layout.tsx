@@ -78,8 +78,8 @@ export default function DashboardLayout({
       <Sidebar>
         <SidebarHeader>
           <div className="flex items-center gap-2">
-            <RainbowSchoolLogo className="w-8 h-8" />
-            <span className="text-lg font-semibold">Rainbow School</span>
+            <RainbowSchoolLogo className="w-10 h-10" />
+            <span className="text-lg font-semibold">Genius' Planet</span>
           </div>
         </SidebarHeader>
         <SidebarContent>
@@ -140,8 +140,8 @@ export default function DashboardLayout({
         <div className="w-full max-w-md mx-auto p-4 md:p-6 lg:p-8">
           <header className="flex items-center justify-between md:hidden mb-4">
              <Link href="/dashboard" className="flex items-center gap-2">
-                <RainbowSchoolLogo className="w-7 h-7 text-accent" />
-                <span className="text-md font-semibold">Rainbow School</span>
+                <RainbowSchoolLogo className="w-8 h-8 text-accent" />
+                <span className="text-md font-semibold">Genius' Planet</span>
               </Link>
               <SidebarTrigger />
           </header>

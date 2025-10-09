@@ -32,9 +32,9 @@ export default function LoginPage() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
       <div className="flex flex-col items-center text-center mb-8">
-        <RainbowSchoolLogo className="h-20 w-auto" />
+        <RainbowSchoolLogo className="h-24 w-auto" />
         <h1 className="text-4xl font-bold font-headline mt-4 text-foreground">
-          RAINBOW SCHOOL
+          GENIUS' PLANET SCHOOL
         </h1>
         <p className="text-muted-foreground tracking-widest">PLAY LEARN & GROW</p>
       </div>
@@ -73,7 +73,7 @@ export default function LoginPage() {
               Sign In
             </Button>
             <div className="text-center text-sm">
-                New to The Rainbow School?{' '}
+                New to Genius' Planet School?{' '}
                 <Link href="/dashboard/registration" className="underline text-accent">
                     Sign up for a new account
                 </Link>
