@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import { Trophy, PlayCircle, Star, Target, Shield, Dumbbell, Zap, BarChart, ChevronDown } from "lucide-react";
+import { Trophy, PlayCircle, Star, Target, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import React, { useState } from "react";
 import {
@@ -29,18 +29,21 @@ import {
 
 
 const allSports = [
-    "All Sports", "Cricket", "Football", "Swimming", "Yoga", "Badminton", "Basketball", "Gymnastics", "Tennis", "Martial Arts", "Athletics", "Volleyball", "Baseball"
+    "All Sports", "Soccer", "Basketball", "Cricket", "Field Hockey", "Volleyball", "Baseball", "American Football", "Rugby", "Ice Hockey", "Handball", "Lacrosse", "Netball", "Polo", "Swimming", "Diving", "Water Polo", "Artistic Swimming", "Sailing", "Surfing", "Ice Skating", "Skiing", "Snowboarding", "Curling", "Boxing", "Judo", "Taekwondo", "Fencing", "Wrestling", "Karate", "MMA", "Tennis", "Badminton", "Table Tennis", "Squash", "Cycling", "Gymnastics", "Equestrian", "Archery", "Shooting", "Golf", "Weightlifting", "Chess", "Rock Climbing", "Triathlon", "Billiards", "Bowling", "Disc Golf", "Kabaddi", "Kho Kho", "Sepak Takraw", "Korfball", "Roller Skating", "Skateboarding", "Cheerleading", "Dance", "eSports", "Parkour", "Ultimate Frisbee"
 ];
 
 const videoLessons = [
   { sport: "Cricket", title: "Mastering the Cover Drive", image: "https://picsum.photos/seed/cricket/600/400", aiHint: "cricket batting" },
-  { sport: "Football", title: "Perfecting Your Free Kick", image: "https://picsum.photos/seed/football/600/400", aiHint: "soccer ball" },
+  { sport: "Soccer", title: "Perfecting Your Free Kick", image: "https://picsum.photos/seed/football/600/400", aiHint: "soccer ball" },
   { sport: "Swimming", title: "Freestyle Breathing Technique", image: "https://picsum.photos/seed/swimming/600/400", aiHint: "swimming lane" },
   { sport: "Yoga", title: "Beginner's Sun Salutation", image: "https://picsum.photos/seed/yoga/600/400", aiHint: "yoga pose" },
   { sport: "Badminton", title: "Advanced Smash Techniques", image: "https://picsum.photos/seed/badminton/600/400", aiHint: "badminton racket" },
   { sport: "Basketball", title: "Mastering the Jump Shot", image: "https://picsum.photos/seed/basketball-shot/600/400", aiHint: "basketball player" },
-  { sport: "Martial Arts", title: "Basic Karate Stances", image: "https://picsum.photos/seed/karate/600/400", aiHint: "karate pose" },
+  { sport: "Karate", title: "Basic Karate Stances", image: "https://picsum.photos/seed/karate/600/400", aiHint: "karate pose" },
   { sport: "Tennis", title: "Improving Your Serve", image: "https://picsum.photos/seed/tennis-serve/600/400", aiHint: "tennis player serving" },
+  { sport: "Table Tennis", title: "Mastering the Forehand Topspin", image: "https://picsum.photos/seed/table-tennis/600/400", aiHint: "table tennis" },
+  { sport: "Gymnastics", title: "Perfecting the Handstand", image: "https://picsum.photos/seed/handstand/600/400", aiHint: "gymnast handstand" },
+  { sport: "Archery", title: "Proper Aiming Techniques", image: "https://picsum.photos/seed/archery-target/600/400", aiHint: "archery" },
 ];
 
 const leaderboard = [
@@ -55,7 +58,7 @@ const academies = [
     specialty: "Professional soccer training for all ages.",
     image: "https://picsum.photos/seed/soccer/600/400",
     aiHint: "soccer field",
-    sport: "Football"
+    sport: "Soccer"
   },
   {
     name: "Hoops Dynasty Basketball",
@@ -111,7 +114,7 @@ const academies = [
     specialty: "Discipline and skill in Karate & Taekwondo.",
     image: "https://picsum.photos/seed/dojo/600/400",
     aiHint: "martial arts dojo",
-    sport: "Martial Arts"
+    sport: "Karate"
   },
    {
     name: "Spike Zone Volleyball",
@@ -126,6 +129,90 @@ const academies = [
     image: "https://picsum.photos/seed/baseball/600/400",
     aiHint: "baseball diamond",
     sport: "Baseball"
+  },
+  {
+    name: "Cue Masters Billiards",
+    specialty: "Learn pool, snooker, and carrom.",
+    image: "https://picsum.photos/seed/billiards/600/400",
+    aiHint: "billiards table",
+    sport: "Billiards",
+  },
+  {
+    name: "Strike City Bowling",
+    specialty: "Perfect your bowling technique.",
+    image: "https://picsum.photos/seed/bowling-alley/600/400",
+    aiHint: "bowling alley",
+    sport: "Bowling",
+  },
+  {
+    name: "Disc Dynasty",
+    specialty: "Master the art of disc golf.",
+    image: "https://picsum.photos/seed/disc-golf/600/400",
+    aiHint: "disc golf basket",
+    sport: "Disc Golf",
+  },
+  {
+    name: "Kabaddi Kings",
+    specialty: "Traditional Indian contact sport.",
+    image: "https://picsum.photos/seed/kabaddi/600/400",
+    aiHint: "kabaddi match",
+    sport: "Kabaddi",
+  },
+  {
+    name: "Kho Kho Champions",
+    specialty: "Master the traditional Indian sport of Kho Kho.",
+    image: "https://picsum.photos/seed/kho-kho/600/400",
+    aiHint: "kho kho game",
+    sport: "Kho Kho",
+  },
+  {
+    name: "Korfball United",
+    specialty: "Learn the unique mixed-gender sport of Korfball.",
+    image: "https://picsum.photos/seed/korfball/600/400",
+    aiHint: "korfball game",
+    sport: "Korfball",
+  },
+  {
+    name: "Skate Nation",
+    specialty: "Skateboarding and roller skating lessons.",
+    image: "https://picsum.photos/seed/skatepark/600/400",
+    aiHint: "skate park",
+    sport: "Skateboarding",
+  },
+  {
+    name: "Wave Riders Surfing",
+    specialty: "Learn to surf with the best.",
+    image: "https://picsum.photos/seed/surfing-wave/600/400",
+    aiHint: "surfer wave",
+    sport: "Surfing",
+  },
+  {
+    name: "Rugby Titans",
+    specialty: "Learn to play Rugby Union and League.",
+    image: "https://picsum.photos/seed/rugby-game/600/400",
+    aiHint: "rugby players",
+    sport: "Rugby",
+  },
+  {
+    name: "Spirit Cheerleading",
+    specialty: "Tumbling, stunting, and dance routines.",
+    image: "https://picsum.photos/seed/cheerleader/600/400",
+    aiHint: "cheerleader pom",
+    sport: "Cheerleading",
+  },
+  {
+    name: "Flow Freerunning",
+    specialty: "Learn the art of Parkour and Freerunning.",
+    image: "https://picsum.photos/seed/parkour/600/400",
+    aiHint: "parkour jump",
+    sport: "Parkour",
+  },
+  {
+    name: "eSports Legends Arena",
+    specialty: "Professional coaching for competitive gaming.",
+    image: "https://picsum.photos/seed/esports/600/400",
+    aiHint: "gaming setup",
+    sport: "eSports",
   },
 ];
 
@@ -161,7 +248,7 @@ export default function SportsPage() {
               <ChevronDown className="ml-auto h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56">
+          <DropdownMenuContent className="w-56 max-h-96 overflow-y-auto">
             <DropdownMenuLabel>Select a Sport</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuRadioGroup value={selectedSport} onValueChange={setSelectedSport}>
@@ -322,5 +409,3 @@ export default function SportsPage() {
     </div>
   );
 }
-
-    
