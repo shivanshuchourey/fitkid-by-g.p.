@@ -206,7 +206,7 @@ export default function DashboardPage() {
 
         <div className="space-y-6">
             <Link href={sportsFeature.href} className="group">
-                <Card className="hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-gradient-to-br from-indigo-500 to-purple-600 text-white">
+                <Card className="hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-gradient-to-br from-accent to-purple-500 text-white">
                     <CardContent className="p-6 flex flex-col items-center text-center">
                         <sportsFeature.Icon className="h-20 w-20" />
                         <p className="mt-4 font-bold text-2xl">{sportsFeature.title}</p>

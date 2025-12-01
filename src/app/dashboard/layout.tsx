@@ -121,7 +121,7 @@ export default function DashboardLayout({
           <div className="flex items-center gap-3">
              <Avatar>
                 <AvatarImage src="https://placehold.co/40x40.png" alt="@parent" data-ai-hint="person woman" />
-                <AvatarFallback>P</AvatarFallback>
+                <AvatarFallback>J</AvatarFallback>
               </Avatar>
               <div className="flex flex-col text-sm">
                 <span className="font-semibold">Jane Doe</span>
@@ -137,10 +137,10 @@ export default function DashboardLayout({
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <div className="w-full max-w-md mx-auto p-4 md:p-6 lg:p-8">
+        <div className="p-4 md:p-6 lg:p-8">
           <header className="flex items-center justify-between md:hidden mb-4">
              <Link href="/dashboard" className="flex items-center gap-2">
-                <RainbowSchoolLogo className="w-8 h-8 text-accent" />
+                <RainbowSchoolLogo className="w-8 h-8 text-primary" />
                 <span className="text-md font-semibold">Genius' Planet</span>
               </Link>
               <SidebarTrigger />
