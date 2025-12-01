@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
-import { PT_Sans } from 'next/font/google';
+import { Poppins } from 'next/font/google';
 import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
 
-const ptSans = PT_Sans({
+const poppins = Poppins({
   subsets: ['latin'],
-  weight: ['400', '700'],
+  weight: ['400', '500', '600', '700'],
   style: ['normal', 'italic'],
-  variable: '--font-pt-sans',
+  variable: '--font-body',
 });
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${ptSans.variable} font-body antialiased`}>
+      <body className={`${poppins.variable} font-body antialiased`}>
         {children}
         <Toaster />
       </body>
