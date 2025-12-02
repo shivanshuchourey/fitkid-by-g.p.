@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import Link from "next/link";
@@ -29,6 +30,8 @@ import {
   MusicIcon,
   ScreenTimeIcon,
   VideosIcon,
+  MomentsIcon,
+  HealthAndFitnessIcon,
 } from "@/components/feature-icons";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -103,6 +106,13 @@ const features = [
     Icon: GamesIcon,
     href: "/dashboard/games",
     color: "from-teal-400 to-teal-600",
+  },
+    {
+    title: "Health & Fitness",
+    description: "Track fitness and wellness.",
+    Icon: HealthAndFitnessIcon,
+    href: "/dashboard/health-fitness",
+    color: "from-emerald-400 to-emerald-600",
   },
   {
     title: "Arts",
@@ -238,3 +248,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    

@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import Link from "next/link";
@@ -23,6 +24,7 @@ import {
   HelpCircle,
   Info,
   UserPlus,
+  HeartPulse,
 } from "lucide-react";
 
 import {
@@ -56,6 +58,7 @@ const navItems = [
   { href: "/dashboard/content-filter", icon: Filter, label: "Content Filter" },
   { href: "/dashboard/games", icon: Gamepad2, label: "Games" },
   { href: "/dashboard/sports", icon: Trophy, label: "Sports" },
+  { href: "/dashboard/health-fitness", icon: HeartPulse, label: "Health & Fitness" },
   { href: "/dashboard/arts", icon: Paintbrush, label: "Arts" },
   { href: "/dashboard/music", icon: Music, label: "Music" },
 ];
@@ -151,3 +154,5 @@ export default function DashboardLayout({
     </SidebarProvider>
   );
 }
+
+    
