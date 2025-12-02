@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "User": {
@@ -71,13 +72,67 @@
           "type": "string",
           "description": "Unique identifier for the student."
         },
-        "firstName": {
+        "fullName": {
           "type": "string",
-          "description": "The first name of the student."
+          "description": "The full name of the student."
         },
-        "lastName": {
-          "type": "string",
-          "description": "The last name of the student."
+        "dob": {
+            "type": "string",
+            "format": "date",
+            "description": "Date of birth of the student."
+        },
+        "gender": {
+            "type": "string",
+            "description": "Gender of the student."
+        },
+        "class": {
+            "type": "string",
+            "description": "The class the student is in."
+        },
+        "rollNo": {
+            "type": "string",
+            "description": "The roll number of the student."
+        },
+        "schoolId": {
+            "type": "string",
+            "description": "The school-specific registration number for the student."
+        },
+        "guardianName": {
+            "type": "string",
+            "description": "Name of the parent or guardian."
+        },
+        "mobile": {
+            "type": "string",
+            "description": "Contact mobile number of the guardian."
+        },
+        "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Contact email address of the guardian."
+        },
+        "address": {
+            "type": "string",
+            "description": "Home address of the student."
+        },
+        "emergencyContact": {
+            "type": "string",
+            "description": "An alternative emergency contact number."
+        },
+        "height": {
+            "type": "number",
+            "description": "Height of the student in centimeters."
+        },
+        "weight": {
+            "type": "number",
+            "description": "Weight of the student in kilograms."
+        },
+        "medicalNotes": {
+            "type": "string",
+            "description": "Any medical conditions, allergies, or special notes."
+        },
+        "sportsPreference": {
+            "type": "string",
+            "description": "Preferred sports or skills the student wants to learn."
         },
         "classroomId": {
           "type": "string",
@@ -90,8 +145,13 @@
       },
       "required": [
         "id",
-        "firstName",
-        "lastName",
+        "fullName",
+        "dob",
+        "gender",
+        "class",
+        "guardianName",
+        "mobile",
+        "email",
         "classroomId",
         "parentId"
       ]
