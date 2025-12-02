@@ -43,6 +43,7 @@ import {
 import { RainbowSchoolLogo } from "@/components/icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/firebase";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
@@ -75,6 +76,13 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const auth = useAuth();
+
+  const handleLogout = () => {
+    if (auth) {
+      auth.signOut();
+    }
+  };
 
   return (
     <SidebarProvider>
@@ -131,12 +139,10 @@ export default function DashboardLayout({
                 <span className="text-muted-foreground">Parent</span>
               </div>
           </div>
-          <Link href="/" className="w-full">
-            <Button variant="outline" size="sm" className="w-full justify-start gap-2">
-              <LogOut size={16} />
-              <span>Logout</span>
-            </Button>
-          </Link>
+          <Button variant="outline" size="sm" className="w-full justify-start gap-2" onClick={handleLogout}>
+            <LogOut size={16} />
+            <span>Logout</span>
+          </Button>
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
@@ -154,5 +160,3 @@ export default function DashboardLayout({
     </SidebarProvider>
   );
 }
-
-    
