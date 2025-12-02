@@ -7,6 +7,7 @@ import React from "react";
 import {
   Heart,
   Plus,
+  Flame,
 } from "lucide-react";
 
 import {
@@ -35,6 +36,7 @@ import {
 } from "@/components/feature-icons";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 
 const features = [
   {
@@ -107,13 +109,6 @@ const features = [
     href: "/dashboard/games",
     color: "from-teal-400 to-teal-600",
   },
-    {
-    title: "Health & Fitness",
-    description: "Track fitness and wellness.",
-    Icon: HealthAndFitnessIcon,
-    href: "/dashboard/health-fitness",
-    color: "from-emerald-400 to-emerald-600",
-  },
   {
     title: "Arts",
     description: "Discover creative arts and craft classes.",
@@ -165,7 +160,49 @@ export default function DashboardPage() {
         </p>
       </div>
 
-       <div className="space-y-6">
+      <div className="space-y-6">
+        <Link href="/dashboard/health-fitness">
+          <Card className="bg-gradient-to-br from-pink-400 to-rose-500 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><HealthAndFitnessIcon className="h-8 w-8" /> Health & Fitness Zone</CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+                <div className="flex flex-col items-center">
+                   <div className="relative h-24 w-24">
+                      <svg className="h-full w-full" viewBox="0 0 36 36">
+                        <path
+                          className="text-white/20 stroke-current"
+                          d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                          fill="none"
+                          strokeWidth="3"
+                        />
+                        <path
+                          className="text-white stroke-current"
+                          strokeDasharray="15, 100"
+                          d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                          fill="none"
+                          strokeLinecap="round"
+                          strokeWidth="3"
+                          transform="rotate(-90 18 18)"
+                        />
+                      </svg>
+                      <div className="absolute inset-0 flex flex-col items-center justify-center">
+                        <span className="text-3xl font-bold">150</span>
+                        <span className="text-xs">Points</span>
+                      </div>
+                    </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Flame className="h-6 w-6 text-yellow-300" />
+                  <div>
+                    <p className="font-bold text-xl">75</p>
+                    <p className="text-xs">Calories Burned</p>
+                  </div>
+                </div>
+                <Button variant="secondary" className="bg-white/20 text-white hover:bg-white/30">View Details</Button>
+            </CardContent>
+          </Card>
+        </Link>
          <Card>
             <CardHeader>
                 <CardTitle className="flex items-center gap-2"><Heart />Recent Stories</CardTitle>
@@ -248,5 +285,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
