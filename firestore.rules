@@ -37,7 +37,6 @@ service cloud.firestore {
     // ------------------------------------------------------------------------
      match /students/{studentId} {
        // A parent can read their own child's profile.
-       // A teacher can read any student profile.
        allow get: if isParent(resource.data.parentId);
        
        // Only a parent can create a student profile for themselves.
