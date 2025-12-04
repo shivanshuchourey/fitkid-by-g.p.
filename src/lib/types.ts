@@ -23,7 +23,7 @@ export const StudentSchema = z.object({
   attendance: z.number().optional(),
   performance: z.enum(["excellent", "good", "average", "needs-improvement"]).optional(),
   injuryReports: z.string().optional(),
-a  avatar: z.string().optional(),
+  avatar: z.string().optional(),
   classroomId: z.string(),
   parentId: z.string(),
 });

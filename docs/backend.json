@@ -23,18 +23,13 @@
           "type": "string",
           "description": "The email address of the user.",
           "format": "email"
-        },
-        "userType": {
-          "type": "string",
-          "description": "Type of user (e.g., parent, teacher, admin)."
         }
       },
       "required": [
         "id",
         "firstName",
         "lastName",
-        "email",
-        "userType"
+        "email"
       ]
     },
     "Classroom": {
