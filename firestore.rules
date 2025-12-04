@@ -46,7 +46,7 @@ service cloud.firestore {
        allow update, delete: if isParent(resource.data.parentId);
        
        // A user can list students only when they are querying for their own children.
-       allow list: if request.auth.uid == request.query.filters.parentId;
+       allow list: if request.auth.uid == request.query.where.parentId.to;
      }
 
     // ------------------------------------------------------------------------
