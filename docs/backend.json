@@ -134,6 +134,14 @@
             "type": "string",
             "description": "Preferred sports or skills the student wants to learn."
         },
+        "fitnessScore": {
+          "type": "number",
+          "description": "The student's current fitness score."
+        },
+        "caloriesBurned": {
+          "type": "number",
+          "description": "The total calories burned by the student."
+        },
         "classroomId": {
           "type": "string",
           "description": "Reference to the classroom the student is enrolled in. (Relationship: Classroom 1:N Student)"
@@ -436,3 +444,5 @@
     "reasoning": "The Firestore structure is designed to prioritize authorization independence, clarity, and scalability. It leverages denormalization and structural segregation to achieve these goals.\n\n*   **Authorization Independence:**\n    *   Ownership is enforced through path-based rules for user-owned data (e.g., `/users/{userId}/classrooms/{classroomId}`).\n    *   Collaborative access (e.g., parent-teacher chat) uses a membership map stored directly in the chat document. This eliminates the need for `get()` calls to determine authorization.\n\n*   **Structural Segregation:** Data with different security requirements is stored in separate collections. For instance, user profiles are stored under `/users/{userId}`, ensuring only the user can access their profile data. Classrooms owned by a user are stored in the `/users/{userId}/classrooms/{classroomId}` collection.\n\n*   **QAPs (Rules are not Filters):** The structure enables secure `list` operations through path-based ownership and membership maps. Listing classrooms for a specific teacher only requires querying `/users/{teacherId}/classrooms`. Listing parent-teacher chats only requires querying `/parent_teacher_chats` with a rule that checks the `members` map.\n\n*   **Denormalization**: The key to achieving authorization independence and enabling atomic operations is the denormalization of access control data. For example, the `members` map in the `/parent_teacher_chats` collection directly stores the UIDs and roles of those authorized to access the chat, thus avoiding the need to fetch related user or group documents during authorization checks.\n\nThis structure ensures that security rules are simple, robust, and easily debuggable. It eliminates hierarchical authorization dependencies, supports efficient queries, and maintains data integrity."
   }
 }
+
+    
