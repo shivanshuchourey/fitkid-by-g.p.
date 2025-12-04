@@ -1,6 +1,9 @@
 
 "use client";
 
+import { useForm, SubmitHandler } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import {
   Card,
   CardContent,
@@ -19,9 +22,96 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { UserPlus, ShieldCheck, HeartPulse, ChevronRight } from "lucide-react";
+import { UserPlus, ShieldCheck, HeartPulse, ChevronRight, Loader2 } from "lucide-react";
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { useFirestore, useAuth } from "@/firebase";
+import { useToast } from "@/hooks/use-toast";
+import { addStudent } from "@/firebase/firestore/students";
+import { StudentSchema } from "@/lib/types";
+import type { Student } from "@/lib/types";
+
+// We can omit fields that are auto-generated or not set at registration
+const RegistrationSchema = StudentSchema.omit({ 
+    id: true, 
+    fitnessScore: true, 
+    caloriesBurned: true, 
+    classroomId: true, // Will be assigned by teacher
+    parentId: true, // Will be assigned based on creator
+    injuryReports: true,
+    attendance: true,
+    performance: true,
+    avatar: true,
+});
+
+type RegistrationFormValues = z.infer<typeof RegistrationSchema>;
 
 export default function RegistrationPage() {
+  const firestore = useFirestore();
+  const auth = useAuth();
+  const { toast } = useToast();
+  
+  const form = useForm<RegistrationFormValues>({
+    resolver: zodResolver(RegistrationSchema),
+    defaultValues: {
+      fullName: "",
+      dob: "",
+      gender: undefined,
+      class: "",
+      rollNo: "",
+      schoolId: "",
+      guardianName: "",
+      mobile: "",
+      email: "",
+      address: "",
+      emergencyContact: "",
+      height: undefined,
+      weight: undefined,
+      medicalNotes: "",
+      sportsPreference: "",
+    },
+  });
+
+  const { isSubmitting } = form.formState;
+
+  const onSubmit: SubmitHandler<RegistrationFormValues> = async (data) => {
+    if (!firestore || !auth?.currentUser) {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Could not connect to the database. Please try again.",
+      });
+      return;
+    }
+    
+    // Enrich student data with parent/teacher ID
+    const studentData: Omit<Student, 'id'> = {
+      ...data,
+      parentId: auth.currentUser.uid, // Creator is the parent
+      classroomId: "default-classroom", // Placeholder
+      fitnessScore: 0,
+      caloriesBurned: 0,
+      height: Number(data.height) || 0,
+      weight: Number(data.weight) || 0,
+    };
+
+    try {
+      await addStudent(firestore, studentData);
+      toast({
+        title: "Registration Successful",
+        description: `${data.fullName} has been added as a new student.`,
+      });
+      form.reset();
+    } catch (error) {
+       // The error is already logged and emitted by addStudent function
+       // Just show a user-friendly toast.
+       toast({
+        variant: "destructive",
+        title: "Registration Failed",
+        description: "An error occurred while saving the student data. Check console for details.",
+      });
+    }
+  };
+
   return (
     <div className="flex flex-col gap-8">
       <div>
@@ -30,134 +120,270 @@ export default function RegistrationPage() {
           Student Registration
         </h1>
         <p className="text-muted-foreground">
-          Create a new student profile.
+          Create a new student profile. All fields are required.
         </p>
       </div>
 
-      <form className="space-y-8">
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <UserPlus className="text-primary" />
-              Student Data
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid gap-2">
-              <Label htmlFor="fullName">नाम (Full Name)</Label>
-              <Input id="fullName" placeholder="Enter full name" />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="dob">जन्मतिथि (Date of Birth)</Label>
-              <Input id="dob" type="date" />
-              <p className="text-xs text-muted-foreground">
-                Training level will be decided based on age.
-              </p>
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="gender">लिंग (Gender)</Label>
-              <Select>
-                <SelectTrigger id="gender">
-                  <SelectValue placeholder="Select gender" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="male">Male</SelectItem>
-                  <SelectItem value="female">Female</SelectItem>
-                  <SelectItem value="other">Other</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-                <div className="grid gap-2">
-                    <Label htmlFor="class">कक्षा (Class)</Label>
-                    <Input id="class" placeholder="e.g. 4th" />
-                </div>
-                <div className="grid gap-2">
-                    <Label htmlFor="rollNo">रोल नंबर (Roll no.)</Label>
-                    <Input id="rollNo" placeholder="e.g. 21" />
-                </div>
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="schoolId">School ID / Registration no.</Label>
-              <Input id="schoolId" placeholder="Enter school registration number" />
-            </div>
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <ShieldCheck className="text-primary" />
-              Guardian & Contact Data
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid gap-2">
-              <Label htmlFor="guardianName">Parent / Guardian का नाम</Label>
-              <Input id="guardianName" placeholder="Enter parent/guardian name" />
-            </div>
-             <div className="grid gap-2">
-              <Label htmlFor="mobile">Mobile Number</Label>
-              <Input id="mobile" type="tel" placeholder="Enter mobile number" />
-            </div>
-             <div className="grid gap-2">
-              <Label htmlFor="email">Email Address</Label>
-              <Input id="email" type="email" placeholder="Enter email address" />
-              <p className="text-xs text-muted-foreground">
-                Used for OTP login, communication, and consent.
-              </p>
-            </div>
-             <div className="grid gap-2">
-              <Label htmlFor="address">घर का पता (Home Address)</Label>
-              <Textarea id="address" placeholder="Enter home address (optional, for emergencies)" />
-            </div>
-             <div className="grid gap-2">
-              <Label htmlFor="emergencyContact">Emergency Contact</Label>
-              <Input id="emergencyContact" type="tel" placeholder="Enter another emergency number" />
-            </div>
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <HeartPulse className="text-primary" />
-              Sports & Health Data
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
-                <div className="grid gap-2">
-                    <Label htmlFor="height">Height (cm)</Label>
-                    <Input id="height" type="number" placeholder="e.g. 140" />
-                </div>
-                <div className="grid gap-2">
-                    <Label htmlFor="weight">Weight (kg)</Label>
-                    <Input id="weight" type="number" placeholder="e.g. 35" />
-                </div>
-            </div>
-             <div className="grid gap-2">
-              <Label htmlFor="medicalNotes">Medical notes / Allergies / Special Conditions</Label>
-              <Textarea id="medicalNotes" placeholder="e.g. Asthma, heart issue, injury history" />
-            </div>
-             <div className="grid gap-2">
-              <Label htmlFor="sportsPreference">Sports Preference / Skills</Label>
-              <Input id="sportsPreference" placeholder="Which sport does the child want to learn?" />
-            </div>
-             <div className="grid gap-2">
-              <Label>Other Health Metrics</Label>
-              <p className="text-sm text-muted-foreground">
-                Attendance, performance data, and injury reports will be logged over time.
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-        
-        <Button size="lg" className="w-full">
-            Submit Registration
-            <ChevronRight className="ml-2 h-5 w-5" />
-        </Button>
-      </form>
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <UserPlus className="text-primary" />
+                Student Data
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <FormField
+                control={form.control}
+                name="fullName"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>नाम (Full Name)</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Enter full name" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+               <FormField
+                control={form.control}
+                name="dob"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>जन्मतिथि (Date of Birth)</FormLabel>
+                    <FormControl>
+                      <Input type="date" {...field} />
+                    </FormControl>
+                    <FormDescription>Training level will be decided based on age.</FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="gender"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>लिंग (Gender)</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                       <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select gender" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="male">Male</SelectItem>
+                        <SelectItem value="female">Female</SelectItem>
+                        <SelectItem value="other">Other</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <div className="grid grid-cols-2 gap-4">
+                <FormField
+                    control={form.control}
+                    name="class"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>कक्षा (Class)</FormLabel>
+                        <FormControl>
+                            <Input placeholder="e.g. 4th" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                 <FormField
+                    control={form.control}
+                    name="rollNo"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>रोल नंबर (Roll no.)</FormLabel>
+                        <FormControl>
+                            <Input placeholder="e.g. 21" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+              </div>
+              <FormField
+                control={form.control}
+                name="schoolId"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>School ID / Registration no.</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Enter school registration number" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <ShieldCheck className="text-primary" />
+                Guardian & Contact Data
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <FormField
+                control={form.control}
+                name="guardianName"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Parent / Guardian का नाम</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Enter parent/guardian name" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="mobile"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Mobile Number</FormLabel>
+                    <FormControl>
+                      <Input type="tel" placeholder="Enter mobile number" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Email Address</FormLabel>
+                    <FormControl>
+                      <Input type="email" placeholder="Enter email address" {...field} />
+                    </FormControl>
+                     <FormDescription>Used for OTP login, communication, and consent.</FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="address"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>घर का पता (Home Address)</FormLabel>
+                    <FormControl>
+                      <Textarea placeholder="Enter home address (optional, for emergencies)" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="emergencyContact"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Emergency Contact</FormLabel>
+                    <FormControl>
+                      <Input type="tel" placeholder="Enter another emergency number" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <HeartPulse className="text-primary" />
+                Sports & Health Data
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <FormField
+                    control={form.control}
+                    name="height"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Height (cm)</FormLabel>
+                        <FormControl>
+                            <Input type="number" placeholder="e.g. 140" {...field} onChange={e => field.onChange(e.target.valueAsNumber)} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="weight"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Weight (kg)</FormLabel>
+                        <FormControl>
+                            <Input type="number" placeholder="e.g. 35" {...field} onChange={e => field.onChange(e.target.valueAsNumber)} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+              </div>
+              <FormField
+                control={form.control}
+                name="medicalNotes"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Medical notes / Allergies / Special Conditions</FormLabel>
+                    <FormControl>
+                      <Textarea placeholder="e.g. Asthma, heart issue, injury history" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="sportsPreference"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Sports Preference / Skills</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Which sport does the child want to learn?" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </CardContent>
+          </Card>
+          
+          <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+             {isSubmitting ? (
+                <>
+                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                    Submitting...
+                </>
+             ) : (
+                <>
+                    Submit Registration
+                    <ChevronRight className="ml-2 h-5 w-5" />
+                </>
+             )}
+          </Button>
+        </form>
+      </Form>
     </div>
   );
 }

@@ -77,62 +77,62 @@
           "description": "The full name of the student."
         },
         "dob": {
-            "type": "string",
-            "format": "date",
-            "description": "Date of birth of the student."
+          "type": "string",
+          "format": "date",
+          "description": "Date of birth of the student."
         },
         "gender": {
-            "type": "string",
-            "description": "Gender of the student."
+          "type": "string",
+          "description": "Gender of the student."
         },
         "class": {
-            "type": "string",
-            "description": "The class the student is in."
+          "type": "string",
+          "description": "The class the student is in."
         },
         "rollNo": {
-            "type": "string",
-            "description": "The roll number of the student."
+          "type": "string",
+          "description": "The roll number of the student."
         },
         "schoolId": {
-            "type": "string",
-            "description": "The school-specific registration number for the student."
+          "type": "string",
+          "description": "The school-specific registration number for the student."
         },
         "guardianName": {
-            "type": "string",
-            "description": "Name of the parent or guardian."
+          "type": "string",
+          "description": "Name of the parent or guardian."
         },
         "mobile": {
-            "type": "string",
-            "description": "Contact mobile number of the guardian."
+          "type": "string",
+          "description": "Contact mobile number of the guardian."
         },
         "email": {
-            "type": "string",
-            "format": "email",
-            "description": "Contact email address of the guardian."
+          "type": "string",
+          "format": "email",
+          "description": "Contact email address of the guardian."
         },
         "address": {
-            "type": "string",
-            "description": "Home address of the student."
+          "type": "string",
+          "description": "Home address of the student."
         },
         "emergencyContact": {
-            "type": "string",
-            "description": "An alternative emergency contact number."
+          "type": "string",
+          "description": "An alternative emergency contact number."
         },
         "height": {
-            "type": "number",
-            "description": "Height of the student in centimeters."
+          "type": "number",
+          "description": "Height of the student in centimeters."
         },
         "weight": {
-            "type": "number",
-            "description": "Weight of the student in kilograms."
+          "type": "number",
+          "description": "Weight of the student in kilograms."
         },
         "medicalNotes": {
-            "type": "string",
-            "description": "Any medical conditions, allergies, or special notes."
+          "type": "string",
+          "description": "Any medical conditions, allergies, or special notes."
         },
         "sportsPreference": {
-            "type": "string",
-            "description": "Preferred sports or skills the student wants to learn."
+          "type": "string",
+          "description": "Preferred sports or skills the student wants to learn."
         },
         "fitnessScore": {
           "type": "number",
@@ -141,6 +141,23 @@
         "caloriesBurned": {
           "type": "number",
           "description": "The total calories burned by the student."
+        },
+        "attendance": {
+            "type": "number",
+            "description": "Student's attendance percentage."
+        },
+        "performance": {
+            "type": "string",
+            "enum": ["excellent", "good", "average", "needs-improvement"],
+            "description": "Teacher's assessment of the student's performance."
+        },
+        "injuryReports": {
+            "type": "string",
+            "description": "A log of any injuries reported for the student."
+        },
+        "avatar": {
+            "type": "string",
+            "description": "URL to the student's profile picture."
         },
         "classroomId": {
           "type": "string",
@@ -199,105 +216,6 @@
         "message",
         "timestamp"
       ]
-    },
-    "WhiteboardNote": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "WhiteboardNote",
-      "type": "object",
-      "description": "Represents a note taken on the digital whiteboard.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the whiteboard note."
-        },
-        "classroomId": {
-          "type": "string",
-          "description": "Reference to the classroom the note belongs to. (Relationship: Classroom 1:N WhiteboardNote)"
-        },
-        "content": {
-          "type": "string",
-          "description": "The content of the whiteboard note."
-        },
-        "timestamp": {
-          "type": "string",
-          "description": "The timestamp of when the note was created.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "classroomId",
-        "content",
-        "timestamp"
-      ]
-    },
-    "ClassRecording": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "ClassRecording",
-      "type": "object",
-      "description": "Represents a recording of a classroom session.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the class recording."
-        },
-        "classroomId": {
-          "type": "string",
-          "description": "Reference to the classroom the recording belongs to. (Relationship: Classroom 1:N ClassRecording)"
-        },
-        "recordingUrl": {
-          "type": "string",
-          "description": "URL of the class recording."
-        },
-        "startTime": {
-          "type": "string",
-          "description": "The start time of the recording.",
-          "format": "date-time"
-        },
-        "endTime": {
-          "type": "string",
-          "description": "The end time of the recording.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "classroomId",
-        "recordingUrl",
-        "startTime",
-        "endTime"
-      ]
-    },
-    "AIgeneratedNote": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "AIgeneratedNote",
-      "type": "object",
-      "description": "Represents a auto-generated note from classroom recordings using AI.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the AI generated note."
-        },
-        "classRecordingId": {
-          "type": "string",
-          "description": "Reference to the class recording the note belongs to. (Relationship: ClassRecording 1:N AIgeneratedNote)"
-        },
-        "content": {
-          "type": "string",
-          "description": "The content of the AI generated note."
-        },
-        "timestamp": {
-          "type": "string",
-          "description": "The timestamp of when the note was created.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "classRecordingId",
-        "content",
-        "timestamp"
-      ]
     }
   },
   "auth": {
@@ -325,41 +243,17 @@
         }
       },
       {
-        "path": "/users/{teacherId}/classrooms/{classroomId}",
-        "definition": {
-          "entityName": "Classroom",
-          "schema": {
-            "$ref": "#/backend/entities/Classroom"
-          },
-          "description": "Stores classrooms owned by the teacher.  Accessible only by the teacher.",
-          "params": [
-            {
-              "name": "teacherId",
-              "description": "The unique identifier of the teacher."
-            },
-            {
-              "name": "classroomId",
-              "description": "The unique identifier of the classroom."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/classrooms/{classroomId}/students/{studentId}",
+        "path": "/students/{studentId}",
         "definition": {
           "entityName": "Student",
           "schema": {
             "$ref": "#/backend/entities/Student"
           },
-          "description": "Stores students enrolled in a classroom. Denormalizes classroomId for direct queries and simpler security rules.",
+          "description": "Stores student profiles in a top-level collection. Access is controlled by `parentId` and `teacherId` fields within each document, enabling efficient, secure queries without needing `get()` calls in rules. Parents can read their own child's data, and teachers can manage all students.",
           "params": [
             {
-              "name": "classroomId",
-              "description": "The unique identifier of the classroom."
-            },
-            {
               "name": "studentId",
-              "description": "The unique identifier of the student."
+              "description": "The unique identifier for the student."
             }
           ]
         }
@@ -371,7 +265,7 @@
           "schema": {
             "$ref": "#/backend/entities/ParentTeacherChat"
           },
-          "description": "Stores chat messages between parents and teachers. Includes denormalized 'members' map for authorization independence.",
+          "description": "Stores chat messages between parents and teachers. Access is controlled by `senderId` and `receiverId` fields on the document.",
           "params": [
             {
               "name": "chatId",
@@ -379,70 +273,8 @@
             }
           ]
         }
-      },
-      {
-        "path": "/classrooms/{classroomId}/whiteboard_notes/{noteId}",
-        "definition": {
-          "entityName": "WhiteboardNote",
-          "schema": {
-            "$ref": "#/backend/entities/WhiteboardNote"
-          },
-          "description": "Stores whiteboard notes for a classroom. Accessible to teachers and potentially students in the classroom.",
-          "params": [
-            {
-              "name": "classroomId",
-              "description": "The unique identifier of the classroom."
-            },
-            {
-              "name": "noteId",
-              "description": "The unique identifier of the whiteboard note."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/classrooms/{classroomId}/class_recordings/{recordingId}",
-        "definition": {
-          "entityName": "ClassRecording",
-          "schema": {
-            "$ref": "#/backend/entities/ClassRecording"
-          },
-          "description": "Stores class recordings for a classroom. Accessible to teachers and potentially parents of students in the classroom.",
-          "params": [
-            {
-              "name": "classroomId",
-              "description": "The unique identifier of the classroom."
-            },
-            {
-              "name": "recordingId",
-              "description": "The unique identifier of the class recording."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/class_recordings/{recordingId}/ai_generated_notes/{noteId}",
-        "definition": {
-          "entityName": "AIgeneratedNote",
-          "schema": {
-            "$ref": "#/backend/entities/AIgeneratedNote"
-          },
-          "description": "Stores AI-generated notes from class recordings. Inherits access from the parent ClassRecording.",
-          "params": [
-            {
-              "name": "recordingId",
-              "description": "The unique identifier of the class recording."
-            },
-            {
-              "name": "noteId",
-              "description": "The unique identifier of the AI generated note."
-            }
-          ]
-        }
       }
     ],
-    "reasoning": "The Firestore structure is designed to prioritize authorization independence, clarity, and scalability. It leverages denormalization and structural segregation to achieve these goals.\n\n*   **Authorization Independence:**\n    *   Ownership is enforced through path-based rules for user-owned data (e.g., `/users/{userId}/classrooms/{classroomId}`).\n    *   Collaborative access (e.g., parent-teacher chat) uses a membership map stored directly in the chat document. This eliminates the need for `get()` calls to determine authorization.\n\n*   **Structural Segregation:** Data with different security requirements is stored in separate collections. For instance, user profiles are stored under `/users/{userId}`, ensuring only the user can access their profile data. Classrooms owned by a user are stored in the `/users/{userId}/classrooms/{classroomId}` collection.\n\n*   **QAPs (Rules are not Filters):** The structure enables secure `list` operations through path-based ownership and membership maps. Listing classrooms for a specific teacher only requires querying `/users/{teacherId}/classrooms`. Listing parent-teacher chats only requires querying `/parent_teacher_chats` with a rule that checks the `members` map.\n\n*   **Denormalization**: The key to achieving authorization independence and enabling atomic operations is the denormalization of access control data. For example, the `members` map in the `/parent_teacher_chats` collection directly stores the UIDs and roles of those authorized to access the chat, thus avoiding the need to fetch related user or group documents during authorization checks.\n\nThis structure ensures that security rules are simple, robust, and easily debuggable. It eliminates hierarchical authorization dependencies, supports efficient queries, and maintains data integrity."
+    "reasoning": "The Firestore structure is designed for role-based access control, scalability, and performance. \n\n* **Role-Based Access & Scalability:** By placing `students` in a top-level collection, we avoid deep nesting and simplify queries. Security is managed through `parentId` and `teacherId` fields directly on each `student` document. This allows Firestore rules to authorize requests without performing expensive and slow cross-document `get()` operations. A teacher can query for all students, while a parent can only query for their own child, and the rules can enforce this efficiently.\n\n* **Authorization Independence:** User profiles are separate in `/users/{userId}`, ensuring a user's private data is only accessible to them. Chat messages in `/parent_teacher_chats/{chatId}` are also self-contained, with participant IDs (`senderId`, `receiverId`) on the document itself to determine access.\n\n* **Denormalization for Performance:** Key IDs (`parentId`, `teacherId`) are denormalized onto the documents they secure. This is a core principle for building fast, secure, and scalable Firestore applications. It makes rules simpler and queries faster, as the database doesn't need to join or look up other documents to evaluate security."
   }
 }
-
-    

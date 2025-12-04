@@ -1,3 +1,4 @@
+
 /**
  * This ruleset enforces a security model based on user ownership and shared access
  * for a classroom management application. It's designed for rapid prototyping,
@@ -6,32 +7,28 @@
  * Core Philosophy:
  * The security model is built on two main patterns:
  * 1. Strict Ownership: User-specific data is accessible only by the owning user.
- * 2. Shared Access: Collaborative data, like chats or classroom content, is
- *    secured using denormalized lists or fields (e.g., participant IDs)
- *    directly on the shared document. This avoids costly lookups and complex rules.
+ * 2. Role-Based Access: Collaborative data, like student profiles, is secured
+ *    by roles. Teachers can manage students in their class, while parents
+ *    can only read their own child's data. This is enforced by `teacherId`
+ *    and `parentId` fields on documents.
  *
  * Data Structure:
  * - /users/{userId}: Private user profiles, owned and managed only by the user.
- * - /classrooms/{classroomId}: Top-level classrooms, which act as containers
- *   for related subcollections like students, notes, and recordings. Access is
- *   managed by a `teacherId` field on the classroom document.
+ * - /students/{studentId}: Top-level student documents. This flat structure
+ *   simplifies queries. Access is controlled by `teacherId` and `parentId`
+ *   fields within each document, avoiding complex `get()` calls in rules.
  * - /parent_teacher_chats/{chatId}: Top-level chat documents, with access
- *   controlled by `senderId` and `receiverId` fields within each document.
+ *   controlled by `senderId` and `receiverId` fields.
  *
  * Key Security Decisions:
  * - Deny by Default: All paths are closed unless explicitly allowed.
- * - No User Listing: The top-level /users collection cannot be listed to protect
- *   user privacy.
- * - Authorization over Validation: Rules focus on *who* can perform an action,
- *   not the specific shape of the data being written. Only fields critical for
- *   security (e.g., ownership IDs) are validated.
- * - Denormalization for Security: To secure classroom subcollections, rules rely
- *   on a `get()` call to the parent classroom document to check the `teacherId`.
- *   To grant access to parents or students, their UIDs should be denormalized
- *   into a members map or array on the parent Classroom document.
- * - Path Consistency: The IR suggested conflicting paths for classrooms. This
- *   ruleset consolidates them into a single, secure top-level /classrooms
- *   collection, which is a more scalable and secure pattern.
+ * - No User/Student Listing: The top-level /users and /students collections cannot
+ *   be listed by most users to protect privacy. Teachers can list students.
+ * - Authorization over Validation: Rules focus on *who* can perform an action.
+ *   Only fields critical for security (e.g., ownership IDs) are validated.
+ * - Denormalization for Security: `teacherId` and `parentId` are stored directly
+ *   on student documents. This is a deliberate choice to make security rules
+ *   fast, scalable, and non-reliant on cross-document reads (`get()`).
  */
 rules_version = '2';
 service cloud.firestore {
@@ -41,171 +38,75 @@ service cloud.firestore {
     // Helper Functions
     // ------------------------------------------------------------------------
 
-    /**
-     * Checks if the user is authenticated.
-     */
     function isSignedIn() {
       return request.auth != null;
     }
 
-    /**
-     * Checks if the authenticated user's UID matches the provided userId.
-     * This is the primary function for enforcing data ownership.
-     */
     function isOwner(userId) {
       return isSignedIn() && request.auth.uid == userId;
     }
-
-    /**
-     * Checks if the authenticated user is the teacher of a given classroom.
-     * Requires a 'get' call to the classroom document.
-     */
-    function isClassroomTeacher(classroomId) {
-      return isSignedIn() && get(/databases/$(database)/documents/classrooms/$(classroomId)).data.teacherId == request.auth.uid;
+    
+    function isTeacher(teacherId) {
+       return isSignedIn() && request.auth.uid == teacherId;
     }
-
-    /**
-     * Checks if the authenticated user is a participant (sender or receiver)
-     * of an existing chat message.
-     */
-    function isChatParticipant(chatResource) {
-      return isSignedIn() && (chatResource.data.senderId == request.auth.uid || chatResource.data.receiverId == request.auth.uid);
-    }
-
-    /**
-     * Validates that the user creating a chat message has set themselves
-     * as the sender.
-     */
-    function isCreatingAsSender(chatRequestResource) {
-      return isSignedIn() && chatRequestResource.data.senderId == request.auth.uid;
-    }
-
-    /**
-     * Checks if the authenticated user is the sender of an existing chat message.
-     * Used to restrict mutation/deletion to the original sender.
-     */
-    function isChatSender(chatResource) {
-      return isSignedIn() && chatResource.data.senderId == request.auth.uid;
+    
+    function isParent(parentId) {
+       return isSignedIn() && request.auth.uid == parentId;
     }
 
     // ------------------------------------------------------------------------
     // User Profiles
     // ------------------------------------------------------------------------
-
-    /**
-     * @description A user can create, read, and manage their own profile document.
-     * @path /users/{userId}
-     * @allow A signed-in user with UID 'user-abc' (create)s their profile at /users/user-abc.
-     * @deny A signed-in user with UID 'user-xyz' (get)s the profile at /users/user-abc.
-     * @principle Restricts access to a user's own data tree and prevents user enumeration.
-     */
     match /users/{userId} {
-      allow get: if isOwner(userId);
-      allow list: if false;
+      allow get, update, delete: if isOwner(userId);
       allow create: if isOwner(userId) && request.resource.data.id == userId;
-      allow update: if isOwner(userId) && resource != null && request.resource.data.id == resource.data.id;
-      allow delete: if isOwner(userId) && resource != null;
+      allow list: if false;
     }
+
+    // ------------------------------------------------------------------------
+    // Student Profiles
+    // ------------------------------------------------------------------------
+    /**
+     * @description Student profiles can be read by their assigned parent or teacher.
+     * Only teachers can create, update, or delete student records.
+     * @path /students/{studentId}
+     * @allow A parent (get)s their child's profile using their UID.
+     * @allow A teacher (update)s a student profile.
+     * @deny A parent tries to (update) their child's profile.
+     * @deny An unauthenticated user tries to (list) all students.
+     * @principle Role-based access control using denormalized ID fields on the document.
+     */
+     match /students/{studentId} {
+       allow get: if isParent(resource.data.parentId) || isTeacher(resource.data.teacherId);
+       // Allow teachers to list all students, but not parents.
+       allow list: if request.auth.token.userType == 'teacher';
+       allow create: if request.auth.token.userType == 'teacher' && isParent(request.resource.data.parentId);
+       allow update, delete: if isTeacher(resource.data.teacherId);
+     }
 
     // ------------------------------------------------------------------------
     // Parent-Teacher Chats
     // ------------------------------------------------------------------------
+    function isChatParticipant(chatResource) {
+      return isSignedIn() && (chatResource.data.senderId == request.auth.uid || chatResource.data.receiverId == request.auth.uid);
+    }
+    
+    function isCreatingAsSender(chatRequestResource) {
+      return isSignedIn() && chatRequestResource.data.senderId == request.auth.uid;
+    }
 
-    /**
-     * @description Participants in a chat can read messages. Only the sender can create or delete a message.
-     * @path /parent_teacher_chats/{chatId}
-     * @allow User 'teacher-123' (get)s a chat where they are the receiverId.
-     * @deny User 'other-user-456' (get)s a chat they are not a part of.
-     * @principle Shared access using denormalized participant IDs (senderId, receiverId) on the document.
-     */
     match /parent_teacher_chats/{chatId} {
       allow get: if isChatParticipant(resource);
-      allow list: if false; // Users should query for their chats, not list all of them.
+      allow list: if false; 
       allow create: if isCreatingAsSender(request.resource);
-      allow update: if false; // Chat messages should be immutable.
-      allow delete: if isChatSender(resource) && resource != null;
+      allow update: if false; 
+      allow delete: if isChatParticipant(resource);
     }
-
+    
     // ------------------------------------------------------------------------
     // Classrooms and their Subcollections
+    // (Rules can be expanded here if classrooms are managed as separate documents)
+    // For now, student management is sufficient.
     // ------------------------------------------------------------------------
-
-    /**
-     * @description Defines rules for classrooms and all nested subcollections.
-     * @path /classrooms/{classroomId}
-     * @allow N/A - This is a grouping for subcollection rules.
-     * @deny N/A
-     * @principle Hierarchical security where subcollection access depends on the parent document.
-     */
-    match /classrooms/{classroomId} {
-      /**
-       * @description A teacher can create, read, and manage classrooms they own.
-       * @path /classrooms/{classroomId}
-       * @allow A user (create)s a classroom, setting the 'teacherId' field to their own UID.
-       * @deny A user tries to (update) a classroom where the 'teacherId' is not their UID.
-       * @principle Enforces document ownership for writes via an internal 'teacherId' field.
-       */
-      allow get: if isClassroomTeacher(classroomId);
-      allow list: if false; // Prevent listing all classrooms in the entire system.
-      allow create: if isSignedIn() && request.resource.data.teacherId == request.auth.uid;
-      allow update: if isClassroomTeacher(classroomId) && resource != null && request.resource.data.teacherId == resource.data.teacherId;
-      allow delete: if isClassroomTeacher(classroomId) && resource != null;
-
-      /**
-       * @description The classroom's teacher can manage the list of students.
-       * @path /classrooms/{classroomId}/students/{studentId}
-       * @allow The teacher of classroom 'math-101' (create)s a student doc in that classroom's subcollection.
-       * @deny A different teacher tries to (list) students in the 'math-101' classroom.
-       * @principle Access is inherited from the parent document's owner via a `get()` call.
-       */
-      match /students/{studentId} {
-        allow get, list: if isClassroomTeacher(classroomId);
-        allow create: if isClassroomTeacher(classroomId) && request.resource.data.classroomId == classroomId;
-        allow update: if isClassroomTeacher(classroomId) && resource != null && request.resource.data.classroomId == resource.data.classroomId;
-        allow delete: if isClassroomTeacher(classroomId) && resource != null;
-      }
-
-      /**
-       * @description The classroom's teacher can manage whiteboard notes.
-       * @path /classrooms/{classroomId}/whiteboard_notes/{noteId}
-       * @allow The teacher of classroom 'art-202' (get)s a whiteboard note from that class.
-       * @deny A parent tries to (delete) a whiteboard note from the 'art-202' class.
-       * @principle Access is inherited from the parent document's owner via a `get()` call.
-       */
-      match /whiteboard_notes/{noteId} {
-        allow get, list: if isClassroomTeacher(classroomId);
-        allow create: if isClassroomTeacher(classroomId) && request.resource.data.classroomId == classroomId;
-        allow update: if isClassroomTeacher(classroomId) && resource != null && request.resource.data.classroomId == resource.data.classroomId;
-        allow delete: if isClassroomTeacher(classroomId) && resource != null;
-      }
-
-      /**
-       * @description The classroom's teacher can manage class recordings.
-       * @path /classrooms/{classroomId}/class_recordings/{recordingId}
-       * @allow The teacher of classroom 'sci-301' (create)s a new class recording.
-       * @deny Any user who is not the teacher of 'sci-301' tries to (get) a recording.
-       * @principle Access is inherited from the parent document's owner via a `get()` call.
-       */
-      match /class_recordings/{recordingId} {
-        allow get, list: if isClassroomTeacher(classroomId);
-        allow create: if isClassroomTeacher(classroomId) && request.resource.data.classroomId == classroomId;
-        allow update: if isClassroomTeacher(classroomId) && resource != null && request.resource.data.classroomId == resource.data.classroomId;
-        allow delete: if isClassroomTeacher(classroomId) && resource != null;
-
-        /**
-         * @description The classroom's teacher can manage AI notes generated from recordings.
-         * @path /classrooms/{classroomId}/class_recordings/{recordingId}/ai_generated_notes/{noteId}
-         * @allow The teacher of 'sci-301' (get)s an AI note from a recording in their class.
-         * @deny Another teacher tries to (list) the AI notes for a recording in 'sci-301'.
-         * @principle Access is inherited from the grandparent classroom document's owner.
-         */
-        match /ai_generated_notes/{noteId} {
-          allow get, list: if isClassroomTeacher(classroomId);
-          allow create: if isClassroomTeacher(classroomId) && request.resource.data.classRecordingId == recordingId;
-          allow update: if isClassroomTeacher(classroomId) && resource != null && request.resource.data.classRecordingId == resource.data.classRecordingId;
-          allow delete: if isClassroomTeacher(classroomId) && resource != null;
-        }
-      }
-    }
   }
 }
