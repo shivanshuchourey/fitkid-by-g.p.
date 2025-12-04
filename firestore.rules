@@ -15,10 +15,6 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == userId;
     }
     
-    function isTeacher(teacherId) {
-       return isSignedIn() && request.auth.uid == teacherId;
-    }
-    
     function isParent(parentId) {
        return isSignedIn() && request.auth.uid == parentId;
     }
@@ -35,8 +31,8 @@ service cloud.firestore {
     // ------------------------------------------------------------------------
     // Student Profiles
     // ------------------------------------------------------------------------
-     match /students/{studentId} {
-       // A parent can read their own child's profile.
+    match /students/{studentId} {
+       // A parent can read their own child's profile directly.
        allow get: if isParent(resource.data.parentId);
        
        // Only a parent can create a student profile for themselves.
