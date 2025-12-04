@@ -78,9 +78,11 @@ service cloud.firestore {
      */
      match /students/{studentId} {
        allow get: if isParent(resource.data.parentId) || isTeacher(resource.data.teacherId);
-       // Allow teachers to list all students, but not parents.
-       allow list: if request.auth.token.userType == 'teacher';
-       allow create: if request.auth.token.userType == 'teacher' && isParent(request.resource.data.parentId);
+       // Allow teachers to list all students.
+       // Allow parents to list ONLY their own children.
+       allow list: if (request.auth.token.userType == 'teacher') ||
+                      (request.query.limit <= 10 && request.query.filters.size() == 1 && request.query.filters[0].field == "parentId" && request.query.filters[0].value == request.auth.uid);
+       allow create: if request.auth.token.userType == 'teacher' || isParent(request.resource.data.parentId);
        allow update, delete: if isTeacher(resource.data.teacherId);
      }
 
@@ -110,3 +112,5 @@ service cloud.firestore {
     // ------------------------------------------------------------------------
   }
 }
+
+    

@@ -23,7 +23,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { User, ShieldCheck, HeartPulse, Save, Camera, Trash2, UserPlus, Users } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { useToast } from "@/hooks/use-toast";
-import { useAuth, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
+import { useAuth, useFirestore, useCollection, useMemoFirebase, useUser } from "@/firebase";
 import { collection, query, where } from "firebase/firestore";
 import type { Student } from "@/lib/types";
 import { updateStudent, deleteStudent } from "@/firebase/firestore/students";
@@ -45,16 +45,18 @@ export default function ProfilePage() {
   const { toast } = useToast();
   const auth = useAuth();
   const firestore = useFirestore();
+  const { user } = useUser();
 
   const [selectedStudentId, setSelectedStudentId] = useState<string>('');
   const [profileData, setProfileData] = useState<Partial<Student>>({});
 
   const studentsQuery = useMemoFirebase(() => {
-      if (!auth?.currentUser) return null;
-      // In a real app, you might query for students in a teacher's classroom
-      // For this demo, we'll fetch all students, assuming rules allow it for teachers.
-      return collection(firestore, "students");
-  }, [firestore, auth?.currentUser]);
+      if (!firestore || !user) return null;
+      // In a real app, you would check if the user is a teacher.
+      // If they are a parent, you query for students where parentId matches their UID.
+      // This enforces the security rule.
+      return query(collection(firestore, "students"), where("parentId", "==", user.uid));
+  }, [firestore, user]);
 
   const { data: students, isLoading: isLoadingStudents } = useCollection<Student>(studentsQuery);
 
@@ -385,3 +387,5 @@ export default function ProfilePage() {
     </div>
   );
 }
+
+    
