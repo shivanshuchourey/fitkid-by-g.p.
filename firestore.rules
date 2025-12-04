@@ -40,15 +40,17 @@ service cloud.firestore {
        // A teacher can read any student profile.
        allow get: if isParent(resource.data.parentId) || isTeacher(resource.data.teacherId);
        
-       // Allow a user to list students only when they are querying for their own children.
-       allow list: if request.query.get("parentId") == request.auth.uid;
-
        // Only a parent can create a student profile for themselves.
        allow create: if isParent(request.resource.data.parentId);
        
        // A teacher can update any student, a parent can only update their own child's profile.
        allow update, delete: if isTeacher(resource.data.teacherId) || isParent(resource.data.parentId);
      }
+     
+    // Allow a user to list students only when they are querying for their own children.
+    match /students/{document=**} {
+        allow list: if request.query.get("parentId") == request.auth.uid;
+    }
 
     // ------------------------------------------------------------------------
     // Parent-Teacher Chats
