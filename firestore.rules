@@ -41,8 +41,7 @@ service cloud.firestore {
        allow get: if isParent(resource.data.parentId) || isTeacher(resource.data.teacherId);
        
        // Allow a user to list students only when they are querying for their own children.
-       // This rule enforces that a 'where("parentId", "==", userId)' clause is present in the query.
-       allow list: if request.query.resource.__name__[0] == "projects" && request.query.resource.__name__[2] == "databases" && request.query.resource.__name__[4] == "documents" && request.auth.uid == request.query.filters.parentId.string_value;
+       allow list: if request.query.get("parentId") == request.auth.uid;
 
        // Only a parent can create a student profile for themselves.
        allow create: if isParent(request.resource.data.parentId);
