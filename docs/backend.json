@@ -219,57 +219,5 @@
       "anonymous"
     ]
   },
-  "firestore": {
-    "structure": [
-      {
-        "path": "/users/{userId}",
-        "definition": {
-          "entityName": "User",
-          "schema": {
-            "$ref": "#/backend/entities/User"
-          },
-          "description": "Stores user profile data. Accessible only by the user themselves.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/students/{studentId}",
-        "definition": {
-          "entityName": "Student",
-          "schema": {
-            "$ref": "#/backend/entities/Student"
-          },
-          "description": "Stores student profiles in a top-level collection. Access is controlled by `parentId` and `teacherId` fields within each document, enabling efficient, secure queries without needing `get()` calls in rules. Parents can read their own child's data, and teachers can manage all students.",
-          "params": [
-            {
-              "name": "studentId",
-              "description": "The unique identifier for the student."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/parent_teacher_chats/{chatId}",
-        "definition": {
-          "entityName": "ParentTeacherChat",
-          "schema": {
-            "$ref": "#/backend/entities/ParentTeacherChat"
-          },
-          "description": "Stores chat messages between parents and teachers. Access is controlled by `senderId` and `receiverId` fields on the document.",
-          "params": [
-            {
-              "name": "chatId",
-              "description": "The unique identifier of the chat."
-            }
-          ]
-        }
-      }
-    ],
-    "reasoning": "The Firestore structure is designed for role-based access control, scalability, and performance. \n\n* **Role-Based Access & Scalability:** By placing `students` in a top-level collection, we avoid deep nesting and simplify queries. Security is managed through `parentId` and `teacherId` fields directly on each `student` document. This allows Firestore rules to authorize requests without performing expensive and slow cross-document `get()` operations. A teacher can query for all students, while a parent can only query for their own child, and the rules can enforce this efficiently.\n\n* **Authorization Independence:** User profiles are separate in `/users/{userId}`, ensuring a user's private data is only accessible to them. Chat messages in `/parent_teacher_chats/{chatId}` are also self-contained, with participant IDs (`senderId`, `receiverId`) on the document itself to determine access.\n\n* **Denormalization for Performance:** Key IDs (`parentId`, `teacherId`) are denormalized onto the documents they secure. This is a core principle for building fast, secure, and scalable Firestore applications. It makes rules simpler and queries faster, as the database doesn't need to join or look up other documents to evaluate security."
-  }
+  "firestore": {}
 }
