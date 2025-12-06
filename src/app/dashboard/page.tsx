@@ -251,10 +251,10 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-        <div className="space-y-6">
+       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <Link href={sportsFeature.href} className="group">
-                <Card className="hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-gradient-to-br from-accent to-purple-500 text-white">
-                    <CardContent className="p-6 flex flex-col items-center text-center">
+                <Card className="h-full hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-gradient-to-br from-accent to-purple-500 text-white">
+                    <CardContent className="p-6 flex flex-col items-center justify-center text-center h-full">
                         <sportsFeature.Icon className="h-20 w-20" />
                         <p className="mt-4 font-bold text-2xl">{sportsFeature.title}</p>
                         <p className="text-sm text-indigo-100 mt-1 h-8">
@@ -264,18 +264,15 @@ export default function DashboardPage() {
                 </Card>
             </Link>
 
-            <div className="flex gap-4 overflow-x-auto pb-4">
-                {features.map((feature) => (
-                <Link href={feature.href} key={feature.title} className="group flex-shrink-0 w-28">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                {features.slice(0, 6).map((feature) => (
+                <Link href={feature.href} key={feature.title} className="group">
                     <Card className="h-full hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                    <CardContent className="p-3 flex flex-col items-center text-center">
+                    <CardContent className="p-3 flex flex-col items-center text-center justify-center h-full">
                         <div className={`p-2.5 rounded-full bg-gradient-to-br ${feature.color}`}>
                         <feature.Icon className="h-8 w-8 text-white" />
                         </div>
                         <p className="mt-2 font-semibold text-sm group-hover:text-primary transition-colors">{feature.title}</p>
-                        <p className="text-xs text-muted-foreground mt-0.5 h-8">
-                        {feature.description}
-                        </p>
                     </CardContent>
                     </Card>
                 </Link>
