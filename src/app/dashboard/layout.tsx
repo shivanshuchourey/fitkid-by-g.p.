@@ -65,7 +65,6 @@ const navItems = [
 ];
 
 const secondaryNavItems = [
-  { href: "/dashboard/profile", icon: User, label: "Edit Profile" },
   { href: "/dashboard", icon: HelpCircle, label: "Help Center" },
   { href: "/dashboard", icon: Info, label: "About Us" },
 ];
