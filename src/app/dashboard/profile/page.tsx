@@ -33,6 +33,7 @@ import { EmailAuthProvider, reauthenticateWithCredential } from "firebase/auth";
 import { useCollection } from "@/firebase/firestore/use-collection";
 import { collection, query, where } from "firebase/firestore";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Label } from "@/components/ui/label";
 
 // We can omit fields that are auto-generated or not set at registration
 const ProfileSchema = StudentSchema.omit({ 
@@ -204,7 +205,7 @@ export default function ProfilePage() {
                 </CardHeader>
                 <CardContent>
                     <div className="space-y-2">
-                        <FormLabel htmlFor="password">Password</FormLabel>
+                        <Label htmlFor="password">Password</Label>
                         <Input 
                             id="password" 
                             type="password" 
