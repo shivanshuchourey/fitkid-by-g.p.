@@ -66,7 +66,7 @@ const navItems = [
 
 const secondaryNavItems = [
   { href: "/dashboard", icon: HelpCircle, label: "Help Center" },
-  { href: "/dashboard", icon: Info, label: "About Us" },
+  { href: "/dashboard/about", icon: Info, label: "About Us" },
 ];
 
 export default function DashboardLayout({
