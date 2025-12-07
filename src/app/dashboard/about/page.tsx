@@ -110,7 +110,7 @@ export default function AboutPage() {
               <CardHeader>
                 <CardTitle>Fitness Score</CardTitle>
                 <CardDescription>
-                  Complete exercises to boost your score!
+                  Complete exercises to boost your score! (0-1000 points)
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex flex-col items-center justify-center gap-4 text-center">
@@ -278,28 +278,28 @@ export default function AboutPage() {
                   <p className="text-sm text-muted-foreground">Mon</p>
                   <p className="font-semibold">120</p>
                 </div>
-                <Progress value={60} />
+                <Progress value={12} />
                </div>
                <div className="space-y-2 mt-4">
                 <div className="flex justify-between items-baseline">
                   <p className="text-sm text-muted-foreground">Tue</p>
                   <p className="font-semibold">145</p>
                 </div>
-                <Progress value={72} />
+                <Progress value={14.5} />
                </div>
                <div className="space-y-2 mt-4">
                 <div className="flex justify-between items-baseline">
                   <p className="text-sm text-muted-foreground">Wed</p>
                   <p className="font-semibold">130</p>
                 </div>
-                <Progress value={65} />
+                <Progress value={13} />
                </div>
                <div className="space-y-2 mt-4">
                 <div className="flex justify-between items-baseline">
                   <p className="text-sm text-muted-foreground">Today</p>
                   <p className="font-semibold">{fitnessScore}</p>
                 </div>
-                <Progress value={(fitnessScore/200)*100} />
+                <Progress value={(fitnessScore/1000)*100} />
                </div>
             </CardContent>
            </Card>
@@ -307,3 +307,5 @@ export default function AboutPage() {
     </div>
   );
 }
+
+    
