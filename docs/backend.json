@@ -211,6 +211,51 @@
         "message",
         "timestamp"
       ]
+    },
+    "Story": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Story",
+      "type": "object",
+      "description": "Represents a story or moment created for a student.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the story."
+        },
+        "studentId": {
+          "type": "string",
+          "description": "Reference to the student this story belongs to."
+        },
+        "parentId": {
+          "type": "string",
+          "description": "Reference to the parent who created the story."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title or caption for the story."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "The URL of the image for the story."
+        },
+        "aiHint": {
+          "type": "string",
+          "description": "AI-generated hint for the image content."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "The timestamp of when the story was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "studentId",
+        "parentId",
+        "title",
+        "imageUrl",
+        "timestamp"
+      ]
     }
   },
   "auth": {

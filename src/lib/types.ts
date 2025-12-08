@@ -29,3 +29,16 @@ export const StudentSchema = z.object({
 });
 
 export type Student = z.infer<typeof StudentSchema>;
+
+
+export const StorySchema = z.object({
+  id: z.string(),
+  studentId: z.string(),
+  parentId: z.string(),
+  title: z.string(),
+  imageUrl: z.string(),
+  aiHint: z.string().optional(),
+  timestamp: z.string(), // Using ISO string for timestamps
+});
+
+export type Story = z.infer<typeof StorySchema>;

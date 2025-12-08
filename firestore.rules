@@ -46,6 +46,25 @@ service cloud.firestore {
      }
 
     // ------------------------------------------------------------------------
+    // Stories
+    // ------------------------------------------------------------------------
+    match /stories/{storyId} {
+       // A parent can read stories about their own child.
+       allow get: if isParent(resource.data.parentId);
+       
+       // Only a parent can create a story for their own child.
+       allow create: if isParent(request.resource.data.parentId);
+       
+       // A parent can delete their own child's story.
+       allow delete: if isParent(resource.data.parentId);
+
+       // A user can list stories only when querying for their own child.
+       allow list: if request.auth.uid == request.query.where.parentId;
+
+       allow update: if false;
+    }
+
+    // ------------------------------------------------------------------------
     // Parent-Teacher Chats
     // ------------------------------------------------------------------------
     function isChatParticipant(chatResource) {

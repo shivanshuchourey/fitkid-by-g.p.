@@ -3,7 +3,7 @@
 "use client";
 
 import Link from "next/link";
-import React from "react";
+import React, { useMemo, useState } from "react";
 import {
   Heart,
   Plus,
@@ -37,6 +37,11 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { useCollection, useUser, useFirestore, useMemoFirebase } from "@/firebase";
+import { collection, query, where, orderBy, limit } from "firebase/firestore";
+import type { Student, Story } from "@/lib/types";
+import { formatDistanceToNow } from "date-fns";
+import { AddStoryDialog } from "@/components/add-story-dialog";
 
 const features = [
   {
@@ -141,22 +146,37 @@ const todaySchedule = [
     { time: "2:15 PM", subject: "English - Verb Tenses", status: "Upcoming" },
 ];
 
-const stories = [
-    { title: "Fun time in the park!", time: "2h ago", image: "https://picsum.photos/300/500", aiHint: "child playing" },
-    { title: "Learning to draw", time: "5h ago", image: "https://picsum.photos/300/500", aiHint: "child drawing" },
-    { title: "First day of school", time: "1d ago", image: "https://picsum.photos/300/500", aiHint: "child smiling" },
-    { title: "Soccer practice", time: "2d ago", image: "https://picsum.photos/300/500", aiHint: "child playing soccer" },
-];
-
 export default function DashboardPage() {
+  const { user } = useUser();
+  const firestore = useFirestore();
+  const [isAddStoryOpen, setIsAddStoryOpen] = useState(false);
+
+  const studentQuery = useMemoFirebase(
+    () => user ? query(collection(firestore, 'students'), where('parentId', '==', user.uid), limit(1)) : null,
+    [user, firestore]
+  );
+  const { data: students, isLoading: isLoadingStudent } = useCollection<Student>(studentQuery);
+  const student = students?.[0];
+
+  const storiesQuery = useMemoFirebase(
+    () => student ? query(collection(firestore, 'stories'), where('studentId', '==', student.id), orderBy('timestamp', 'desc'), limit(10)) : null,
+    [student, firestore]
+  );
+  const { data: stories, isLoading: isLoadingStories } = useCollection<Story>(storiesQuery);
+
+  const fitnessScore = student?.fitnessScore || 0;
+  const caloriesBurned = student?.caloriesBurned || 0;
+  const fitnessProgress = (fitnessScore / 1000) * 100;
+
   return (
     <div className="flex flex-col gap-8">
+      {student && <AddStoryDialog open={isAddStoryOpen} onOpenChange={setIsAddStoryOpen} student={student} />}
       <div>
         <h1 className="text-3xl font-bold tracking-tight">
           Student Dashboard
         </h1>
         <p className="text-muted-foreground">
-          Here's a summary of your child's day.
+          {student ? `Here's a summary of ${student.fullName}'s day.` : "Here's a summary of your child's day."}
         </p>
       </div>
 
@@ -178,7 +198,7 @@ export default function DashboardPage() {
                         />
                         <path
                           className="text-white stroke-current"
-                          strokeDasharray="15, 100"
+                          strokeDasharray={`${fitnessProgress}, 100`}
                           d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                           fill="none"
                           strokeLinecap="round"
@@ -187,7 +207,7 @@ export default function DashboardPage() {
                         />
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center">
-                        <span className="text-3xl font-bold">150</span>
+                        <span className="text-3xl font-bold">{fitnessScore}</span>
                         <span className="text-xs">Points</span>
                       </div>
                     </div>
@@ -195,7 +215,7 @@ export default function DashboardPage() {
                 <div className="flex items-center gap-2">
                   <Flame className="h-6 w-6 text-yellow-300" />
                   <div>
-                    <p className="font-bold text-xl">75</p>
+                    <p className="font-bold text-xl">{caloriesBurned}</p>
                     <p className="text-xs">Calories Burned</p>
                   </div>
                 </div>
@@ -206,22 +226,25 @@ export default function DashboardPage() {
          <Card>
             <CardHeader>
                 <CardTitle className="flex items-center gap-2"><Heart />Recent Stories</CardTitle>
-                <CardDescription>A look back at your child's recent stories.</CardDescription>
+                <CardDescription>A look back at your child's recent moments.</CardDescription>
             </CardHeader>
             <CardContent className="flex items-center gap-4 overflow-x-auto pb-4">
                  <div className="flex flex-col items-center gap-2 flex-shrink-0">
-                    <button className="h-16 w-16 rounded-full bg-muted flex items-center justify-center ring-2 ring-dashed ring-muted-foreground hover:bg-secondary transition-colors">
+                    <button onClick={() => setIsAddStoryOpen(true)} className="h-16 w-16 rounded-full bg-muted flex items-center justify-center ring-2 ring-dashed ring-muted-foreground hover:bg-secondary transition-colors" disabled={!student}>
                         <Plus className="h-8 w-8 text-muted-foreground" />
                     </button>
                     <span className="text-xs font-medium">Add Story</span>
                 </div>
-               {stories.map(story => (
-                   <div key={story.title} className="flex flex-col items-center gap-2 flex-shrink-0 text-center w-20">
+               {stories && stories.map(story => (
+                   <div key={story.id} className="flex flex-col items-center gap-2 flex-shrink-0 text-center w-24">
                         <Avatar className="h-16 w-16 ring-2 ring-pink-400 ring-offset-2 ring-offset-background">
-                           <AvatarImage src={story.image} alt={story.title} data-ai-hint={story.aiHint} />
+                           <AvatarImage src={story.imageUrl} alt={story.title} data-ai-hint={story.aiHint} />
                            <AvatarFallback>{story.title.charAt(0)}</AvatarFallback>
                         </Avatar>
-                       <p className="text-xs font-medium truncate w-full">{story.title}</p>
+                       <div className="w-full">
+                         <p className="text-xs font-medium truncate w-full">{story.title}</p>
+                         <p className="text-xs text-muted-foreground">{formatDistanceToNow(new Date(story.timestamp), { addSuffix: true })}</p>
+                       </div>
                    </div>
                ))}
             </CardContent>
