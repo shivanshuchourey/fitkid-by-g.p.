@@ -25,6 +25,7 @@ import {
   Info,
   UserPlus,
   HeartPulse,
+  CreditCard,
 } from "lucide-react";
 
 import {
@@ -65,7 +66,7 @@ const navItems = [
 ];
 
 const secondaryNavItems = [
-  { href: "/dashboard", icon: HelpCircle, label: "Help Center" },
+  { href: "/dashboard/billing", icon: CreditCard, label: "Billing" },
   { href: "/dashboard/about", icon: Info, label: "About Us" },
 ];
 
