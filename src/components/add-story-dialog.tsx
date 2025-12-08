@@ -169,3 +169,5 @@ export function AddStoryDialog({ open, onOpenChange, student }: AddStoryDialogPr
         </form>
       </DialogContent>
     </Dialog>
+  );
+}
