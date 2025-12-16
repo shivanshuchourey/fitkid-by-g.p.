@@ -32,9 +32,7 @@ import {
 } from "@/components/feature-icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { useCollection, useUser, useFirestore, useMemoFirebase } from "@/firebase";
-import { collection, query, where, limit } from "firebase/firestore";
-import type { Student } from "@/lib/types";
+
 
 const features = [
   {
@@ -140,18 +138,8 @@ const todaySchedule = [
 ];
 
 export default function DashboardPage() {
-  const { user } = useUser();
-  const firestore = useFirestore();
-
-  const studentQuery = useMemoFirebase(
-    () => user ? query(collection(firestore, 'students'), where('parentId', '==', user.uid), limit(1)) : null,
-    [user, firestore]
-  );
-  const { data: students, isLoading: isLoadingStudent } = useCollection<Student>(studentQuery);
-  const student = students?.[0];
-
-  const fitnessScore = student?.fitnessScore || 0;
-  const caloriesBurned = student?.caloriesBurned || 0;
+  const fitnessScore = 0;
+  const caloriesBurned = 0;
   const fitnessProgress = (fitnessScore / 1000) * 100;
 
   return (
@@ -161,7 +149,7 @@ export default function DashboardPage() {
           Dashboard
         </h1>
         <p className="text-muted-foreground">
-          {student ? `Here's a summary of ${student.fullName}'s day.` : "Here's a summary of your child's day."}
+          Here's a summary of your child's day.
         </p>
       </div>
 
@@ -264,5 +252,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
