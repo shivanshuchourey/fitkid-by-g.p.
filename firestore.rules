@@ -32,18 +32,18 @@ service cloud.firestore {
     // Student Profiles
     // ------------------------------------------------------------------------
     match /students/{studentId} {
-       // A parent can read their own child's profile directly.
-       allow get: if isParent(resource.data.parentId);
+       // A parent can read, update, or delete their own child's profile directly by its ID.
+       allow get, update, delete: if isParent(resource.data.parentId);
        
        // Only a parent can create a student profile for themselves.
        allow create: if isParent(request.resource.data.parentId);
-       
-       // A parent can update or delete their own child's profile.
-       allow update, delete: if isParent(resource.data.parentId);
-       
+    }
+    
+    // This rule is separate and applies to collection-level queries.
+    match /students/{student} {
        // A user can list students only when they are querying for their own children.
        allow list: if request.auth.uid == request.query.where.parentId;
-     }
+    }
 
     // ------------------------------------------------------------------------
     // Parent-Teacher Chats
