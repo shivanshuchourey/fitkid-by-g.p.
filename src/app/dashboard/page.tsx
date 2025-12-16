@@ -39,9 +39,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { useCollection, useUser, useFirestore, useMemoFirebase } from "@/firebase";
 import { collection, query, where, orderBy, limit } from "firebase/firestore";
-import type { Student, Story } from "@/lib/types";
+import type { Student } from "@/lib/types";
 import { formatDistanceToNow } from "date-fns";
-import { AddStoryDialog } from "@/components/add-story-dialog";
 
 const features = [
   {
@@ -149,7 +148,6 @@ const todaySchedule = [
 export default function DashboardPage() {
   const { user } = useUser();
   const firestore = useFirestore();
-  const [isAddStoryOpen, setIsAddStoryOpen] = useState(false);
 
   const studentQuery = useMemoFirebase(
     () => user ? query(collection(firestore, 'students'), where('parentId', '==', user.uid), limit(1)) : null,
@@ -158,19 +156,12 @@ export default function DashboardPage() {
   const { data: students, isLoading: isLoadingStudent } = useCollection<Student>(studentQuery);
   const student = students?.[0];
 
-  const storiesQuery = useMemoFirebase(
-    () => student ? query(collection(firestore, 'stories'), where('studentId', '==', student.id), orderBy('timestamp', 'desc'), limit(10)) : null,
-    [student, firestore]
-  );
-  const { data: stories, isLoading: isLoadingStories } = useCollection<Story>(storiesQuery);
-
   const fitnessScore = student?.fitnessScore || 0;
   const caloriesBurned = student?.caloriesBurned || 0;
   const fitnessProgress = (fitnessScore / 1000) * 100;
 
   return (
     <div className="flex flex-col gap-8">
-      {student && <AddStoryDialog open={isAddStoryOpen} onOpenChange={setIsAddStoryOpen} student={student} />}
       <div>
         <h1 className="text-3xl font-bold tracking-tight">
           Student Dashboard
@@ -223,32 +214,6 @@ export default function DashboardPage() {
             </CardContent>
           </Card>
         </Link>
-         <Card>
-            <CardHeader>
-                <CardTitle className="flex items-center gap-2"><Heart />Recent Stories</CardTitle>
-                <CardDescription>A look back at your child's recent moments.</CardDescription>
-            </CardHeader>
-            <CardContent className="flex items-center gap-4 overflow-x-auto pb-4">
-                 <div className="flex flex-col items-center gap-2 flex-shrink-0">
-                    <button onClick={() => setIsAddStoryOpen(true)} className="h-16 w-16 rounded-full bg-muted flex items-center justify-center ring-2 ring-dashed ring-muted-foreground hover:bg-secondary transition-colors" disabled={!student}>
-                        <Plus className="h-8 w-8 text-muted-foreground" />
-                    </button>
-                    <span className="text-xs font-medium">Add Story</span>
-                </div>
-               {stories && stories.map(story => (
-                   <div key={story.id} className="flex flex-col items-center gap-2 flex-shrink-0 text-center w-24">
-                        <Avatar className="h-16 w-16 ring-2 ring-pink-400 ring-offset-2 ring-offset-background">
-                           <AvatarImage src={story.imageUrl} alt={story.title} data-ai-hint={story.aiHint} />
-                           <AvatarFallback>{story.title.charAt(0)}</AvatarFallback>
-                        </Avatar>
-                       <div className="w-full">
-                         <p className="text-xs font-medium truncate w-full">{story.title}</p>
-                         <p className="text-xs text-muted-foreground">{formatDistanceToNow(new Date(story.timestamp), { addSuffix: true })}</p>
-                       </div>
-                   </div>
-               ))}
-            </CardContent>
-        </Card>
          <Card>
           <CardHeader className="text-center">
             <CardTitle>Today's Schedule</CardTitle>
