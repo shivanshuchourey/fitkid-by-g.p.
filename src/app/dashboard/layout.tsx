@@ -47,7 +47,6 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/firebase";
 
 const navItems = [
-  { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
   { href: "/dashboard/registration", icon: UserPlus, label: "Registration" },
   { href: "/dashboard/streaming", icon: Video, label: "Live Stream" },
   { href: "/dashboard/recordings", icon: FolderClock, label: "Recordings" },
@@ -148,7 +147,7 @@ export default function DashboardLayout({
       <SidebarInset>
         <div className="p-4 md:p-6 lg:p-8">
           <header className="flex items-center justify-between md:hidden mb-4">
-             <Link href="/dashboard" className="flex items-center gap-2">
+             <Link href="/dashboard/registration" className="flex items-center gap-2">
                 <RainbowSchoolLogo className="w-8 h-8 text-primary" />
                 <span className="text-md font-semibold">Genius' Planet</span>
               </Link>
