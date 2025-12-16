@@ -42,7 +42,7 @@ service cloud.firestore {
     // This rule is separate and applies to collection-level queries.
     match /students/{student} {
        // A user can list students only when they are querying for their own children.
-       allow list: if request.auth.uid == request.query.where.parentId;
+       allow list: if isSignedIn() && request.query.where.parentId == request.auth.uid;
     }
 
     // ------------------------------------------------------------------------
