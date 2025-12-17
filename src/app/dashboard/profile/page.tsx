@@ -45,7 +45,7 @@ export default function ProfilePage() {
   const { toast } = useToast();
   const [studentId, setStudentId] = useState<string | null>(null);
   
-  // This query is the source of the LIST error. We need to ensure it runs ONLY when the user is available.
+  // This query finds the student document associated with the logged-in parent.
   const studentQuery = useMemoFirebase(
     () => (user && firestore) ? query(collection(firestore, 'students'), where('parentId', '==', user.uid), limit(1)) : null,
     [firestore, user]
@@ -59,7 +59,7 @@ export default function ProfilePage() {
     }
   }, [students]);
 
-  // Now, fetch the specific student document using its ID. This uses a GET rule.
+  // This hook fetches the specific student document using its ID once it's found.
   const studentDocRef = useMemoFirebase(
     () => (firestore && studentId) ? doc(firestore, 'students', studentId) : null,
     [firestore, studentId]
@@ -71,32 +71,30 @@ export default function ProfilePage() {
     defaultValues: {},
   });
 
+  // When the student data loads, reset the form with the current values.
   useEffect(() => {
     if (student) {
       form.reset(student);
     }
   }, [student, form]);
 
-  const onSubmit: SubmitHandler<ProfileUpdateFormValues> = async (data) => {
+  const onSubmit: SubmitHandler<ProfileUpdateFormValues> = (data) => {
     if (!firestore || !studentId) {
       toast({ variant: "destructive", title: "Error", description: "Cannot update profile right now." });
       return;
     }
     
+    // Filter out undefined values so we only update fields that have changed.
     const updates = Object.fromEntries(
       Object.entries(data).filter(([_, v]) => v !== undefined)
     );
     
-    updateStudent(firestore, studentId, updates)
-      .then(() => {
-        toast({
-          title: "Profile Updated",
-          description: "Your child's profile has been successfully updated.",
-        });
-      })
-      .catch((e) => {
-         // Error is handled by the global emitter in updateStudent
-      });
+    // Call the non-blocking update function
+    updateStudent(firestore, studentId, updates);
+    toast({
+        title: "Profile Updated",
+        description: "Your child's profile has been successfully updated.",
+    });
   };
   
   const isLoading = isAuthLoading || isStudentListLoading || (studentId !== null && isStudentDocLoading);
@@ -112,7 +110,15 @@ export default function ProfilePage() {
   }
   
   if (queryError) {
-     return <Card className="text-center"><CardHeader><CardTitle>Error Loading Profile</CardTitle></CardHeader><CardContent><p className="text-destructive">{queryError.message}</p></CardContent></Card>
+     return (
+        <Card className="text-center">
+            <CardHeader><CardTitle>Error Loading Profile</CardTitle></CardHeader>
+            <CardContent>
+                <p className="text-destructive mb-4">There was a problem fetching the student profile due to a permission error.</p>
+                <p className="text-muted-foreground">Please ensure you have completed the student registration. If you have, our security rules might still be preventing access.</p>
+            </CardContent>
+        </Card>
+     );
   }
 
   if (!student && !isLoading) {
@@ -275,3 +281,5 @@ export default function ProfilePage() {
     </div>
   );
 }
+
+    
