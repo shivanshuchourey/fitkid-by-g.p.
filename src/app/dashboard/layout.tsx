@@ -5,28 +5,28 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  LayoutDashboard,
-  Video,
-  Clipboard,
-  BotMessageSquare,
-  MessageSquare,
   LogOut,
-  FolderClock,
-  BookOpenCheck,
-  PlaySquare,
-  Gamepad2,
-  Trophy,
-  Paintbrush,
-  Music,
-  Hourglass,
-  Filter,
-  User,
-  Info,
-  UserPlus,
-  HeartPulse,
-  CreditCard,
-  UserCog,
 } from "lucide-react";
+import {
+  DashboardIcon,
+  RegistrationIcon,
+  LiveStreamIcon,
+  RecordingsIcon,
+  AINotesIcon,
+  HomeworkIcon,
+  ChatIcon,
+  TuitionIcon,
+  VideosIcon,
+  ScreenTimeIcon,
+  ContentFilterIcon,
+  GamesIcon,
+  SportsIcon,
+  HealthFitnessIcon,
+  ArtsIcon,
+  MusicIcon,
+  BillingIcon,
+  AboutIcon
+} from "@/components/premium-icons";
 
 import {
   SidebarProvider,
@@ -47,27 +47,27 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/firebase";
 
 const navItems = [
-  { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
-  { href: "/dashboard/registration", icon: UserPlus, label: "Registration" },
-  { href: "/dashboard/streaming", icon: Video, label: "Live Stream" },
-  { href: "/dashboard/recordings", icon: FolderClock, label: "Recordings" },
-  { href: "/dashboard/notes", icon: BotMessageSquare, label: "AI Notes" },
-  { href: "/dashboard/homework", icon: Clipboard, label: "Homework" },
-  { href: "/dashboard/chat", icon: MessageSquare, label: "Chat" },
-  { href: "/dashboard/tuition", icon: BookOpenCheck, label: "Tuition" },
-  { href: "/dashboard/videos", icon: PlaySquare, label: "Videos" },
-  { href: "/dashboard/screentime", icon: Hourglass, label: "Screen Time" },
-  { href: "/dashboard/content-filter", icon: Filter, label: "Content Filter" },
-  { href: "/dashboard/games", icon: Gamepad2, label: "Games" },
-  { href: "/dashboard/sports", icon: Trophy, label: "Sports" },
-  { href: "/dashboard/health-fitness", icon: HeartPulse, label: "Health & Fitness" },
-  { href: "/dashboard/arts", icon: Paintbrush, label: "Arts" },
-  { href: "/dashboard/music", icon: Music, label: "Music" },
+  { href: "/dashboard", icon: DashboardIcon, label: "Dashboard" },
+  { href: "/dashboard/registration", icon: RegistrationIcon, label: "Registration" },
+  { href: "/dashboard/streaming", icon: LiveStreamIcon, label: "Live Stream" },
+  { href: "/dashboard/recordings", icon: RecordingsIcon, label: "Recordings" },
+  { href: "/dashboard/notes", icon: AINotesIcon, label: "AI Notes" },
+  { href: "/dashboard/homework", icon: HomeworkIcon, label: "Homework" },
+  { href: "/dashboard/chat", icon: ChatIcon, label: "Chat" },
+  { href: "/dashboard/tuition", icon: TuitionIcon, label: "Tuition" },
+  { href: "/dashboard/videos", icon: VideosIcon, label: "Videos" },
+  { href: "/dashboard/screentime", icon: ScreenTimeIcon, label: "Screen Time" },
+  { href: "/dashboard/content-filter", icon: ContentFilterIcon, label: "Content Filter" },
+  { href: "/dashboard/games", icon: GamesIcon, label: "Games" },
+  { href: "/dashboard/sports", icon: SportsIcon, label: "Sports" },
+  { href: "/dashboard/health-fitness", icon: HealthFitnessIcon, label: "Health & Fitness" },
+  { href: "/dashboard/arts", icon: ArtsIcon, label: "Arts" },
+  { href: "/dashboard/music", icon: MusicIcon, label: "Music" },
 ];
 
 const secondaryNavItems = [
-  { href: "/dashboard/billing", icon: CreditCard, label: "Billing" },
-  { href: "/dashboard/about", icon: Info, label: "About Us" },
+  { href: "/dashboard/billing", icon: BillingIcon, label: "Billing" },
+  { href: "/dashboard/about", icon: AboutIcon, label: "About Us" },
 ];
 
 export default function DashboardLayout({
