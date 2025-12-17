@@ -35,7 +35,7 @@ service cloud.firestore {
        // A parent can read, update, or delete their own child's profile directly by its ID.
        allow get, update, delete: if isParent(resource.data.parentId);
        
-       // Only a parent can create a student profile for themselves.
+       // A parent can create a student profile for their child.
        allow create: if isParent(request.resource.data.parentId);
     }
     
