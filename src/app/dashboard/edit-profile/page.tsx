@@ -39,7 +39,7 @@ import { Progress } from "@/components/ui/progress";
 const ProfileUpdateSchema = StudentSchema.partial();
 type ProfileUpdateFormValues = z.infer<typeof ProfileUpdateSchema>;
 
-export default function ProfilePage() {
+export default function EditProfilePage() {
   const { user, isUserLoading: isAuthLoading } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
@@ -142,7 +142,7 @@ export default function ProfilePage() {
        <div>
         <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
           <UserIcon className="h-8 w-8" />
-          Student Profile
+          Edit Student Profile
         </h1>
         <p className="text-muted-foreground">
           View and edit your child's information.
@@ -281,5 +281,3 @@ export default function ProfilePage() {
     </div>
   );
 }
-
-    

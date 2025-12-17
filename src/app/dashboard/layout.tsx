@@ -25,6 +25,7 @@ import {
   UserPlus,
   HeartPulse,
   CreditCard,
+  UserCog,
 } from "lucide-react";
 
 import {
@@ -47,7 +48,6 @@ import { useAuth } from "@/firebase";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
-  { href: "/dashboard/profile", icon: User, label: "Profile" },
   { href: "/dashboard/registration", icon: UserPlus, label: "Registration" },
   { href: "/dashboard/streaming", icon: Video, label: "Live Stream" },
   { href: "/dashboard/recordings", icon: FolderClock, label: "Recordings" },
@@ -63,6 +63,7 @@ const navItems = [
   { href: "/dashboard/health-fitness", icon: HeartPulse, label: "Health & Fitness" },
   { href: "/dashboard/arts", icon: Paintbrush, label: "Arts" },
   { href: "/dashboard/music", icon: Music, label: "Music" },
+  { href: "/dashboard/edit-profile", icon: UserCog, label: "Edit Profile" },
 ];
 
 const secondaryNavItems = [
