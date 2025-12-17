@@ -35,7 +35,7 @@ import { Button } from "@/components/ui/button";
 
 const features = [
   {
-    title: "Live Classroom",
+    title: "Live Classes",
     description: "Watch your child's class in real-time.",
     Icon: LiveClassroomIcon,
     href: "/dashboard/streaming",

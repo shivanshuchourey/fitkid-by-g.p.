@@ -49,7 +49,7 @@ export default function StreamingPage() {
     <div className="flex flex-col gap-8">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">
-          Live Classroom Stream
+          Live Classes
         </h1>
         <p className="text-muted-foreground">
           Real-time view of Grade 4 - Section B.
@@ -137,4 +137,3 @@ export default function StreamingPage() {
     </div>
   );
 }
-

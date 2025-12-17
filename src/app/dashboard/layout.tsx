@@ -49,7 +49,7 @@ import { useAuth } from "@/firebase";
 const navItems = [
   { href: "/dashboard", icon: DashboardIcon, label: "Dashboard" },
   { href: "/dashboard/registration", icon: RegistrationIcon, label: "Registration" },
-  { href: "/dashboard/streaming", icon: LiveStreamIcon, label: "Live Stream" },
+  { href: "/dashboard/streaming", icon: LiveStreamIcon, label: "Live Classes" },
   { href: "/dashboard/recordings", icon: RecordingsIcon, label: "Recordings" },
   { href: "/dashboard/notes", icon: AINotesIcon, label: "AI Notes" },
   { href: "/dashboard/homework", icon: HomeworkIcon, label: "Homework" },
