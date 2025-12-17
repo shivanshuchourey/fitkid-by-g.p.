@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import React from "react";
+import React, { useMemo } from "react";
 import {
   Flame,
   Zap,
@@ -40,6 +40,10 @@ import {
   VideosIcon,
 } from "@/components/feature-icons";
 import { Badge } from "@/components/ui/badge";
+import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
+import { collection, query, where, limit } from "firebase/firestore";
+import type { Student } from "@/lib/types";
+
 
 const academicFeatures = [
   {
@@ -134,10 +138,25 @@ const todaySchedule = [
 ];
 
 export default function DashboardPage() {
-  const fitnessScore = 0;
-  const caloriesBurned = 0;
-  const waterIntake = 3;
-  const sleepDuration = 8;
+  const { user } = useUser();
+  const firestore = useFirestore();
+
+  const studentQuery = useMemoFirebase(() => {
+    if (!user || !firestore) return null;
+    return query(
+      collection(firestore, "students"),
+      where("parentId", "==", user.uid),
+      limit(1)
+    );
+  }, [user, firestore]);
+
+  const { data: students, isLoading: isLoadingStudent } = useCollection<Student>(studentQuery);
+  const student = students?.[0];
+
+  const fitnessScore = student?.fitnessScore || 0;
+  const caloriesBurned = student?.caloriesBurned || 0;
+  const waterIntake = 3; // Example data
+  const sleepDuration = 8; // Example data
   const fitnessProgress = (fitnessScore / 1000) * 100;
 
   const stats = [
@@ -178,7 +197,9 @@ export default function DashboardPage() {
           Welcome Back, Jane!
         </h1>
         <p className="text-muted-foreground">
-          Here's a summary of your child's day.
+          {isLoadingStudent && "Loading student data..."}
+          {student && `Here's a summary of ${student.fullName}'s day.`}
+          {!isLoadingStudent && !student && "Here's a summary of your child's day. (No student profile found)"}
         </p>
       </div>
 
