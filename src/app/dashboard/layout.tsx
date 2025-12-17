@@ -63,7 +63,6 @@ const navItems = [
   { href: "/dashboard/health-fitness", icon: HeartPulse, label: "Health & Fitness" },
   { href: "/dashboard/arts", icon: Paintbrush, label: "Arts" },
   { href: "/dashboard/music", icon: Music, label: "Music" },
-  { href: "/dashboard/edit-profile", icon: UserCog, label: "Edit Profile" },
 ];
 
 const secondaryNavItems = [
