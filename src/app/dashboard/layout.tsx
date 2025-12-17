@@ -25,7 +25,8 @@ import {
   ArtsIcon,
   MusicIcon,
   BillingIcon,
-  AboutIcon
+  AboutIcon,
+  PoseCorrectorIcon
 } from "@/components/premium-icons";
 
 import {
@@ -63,6 +64,7 @@ const navItems = [
   { href: "/dashboard/health-fitness", icon: HealthFitnessIcon, label: "Health & Fitness" },
   { href: "/dashboard/arts", icon: ArtsIcon, label: "Arts" },
   { href: "/dashboard/music", icon: MusicIcon, label: "Music" },
+  { href: "/dashboard/pose-corrector", icon: PoseCorrectorIcon, label: "AI Pose Corrector" },
 ];
 
 const secondaryNavItems = [

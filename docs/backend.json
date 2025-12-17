@@ -129,9 +129,33 @@
           "type": "string",
           "description": "Preferred sports or skills the student wants to learn."
         },
-        "fitnessScore": {
+        "comprehensiveFitnessScore": {
           "type": "number",
-          "description": "The student's current fitness score."
+          "description": "The student's overall Comprehensive Fitness Score (CFS) from 0-100."
+        },
+        "cardioEndurance": {
+          "type": "number",
+          "description": "Score for cardio endurance (weighted 30% of CFS)."
+        },
+        "muscularStrength": {
+          "type": "number",
+          "description": "Score for muscular strength (weighted 20% of CFS)."
+        },
+        "muscleEndurance": {
+          "type": "number",
+          "description": "Score for muscle endurance (weighted 15% of CFS)."
+        },
+        "flexibility": {
+          "type": "number",
+          "description": "Score for flexibility (weighted 15% of CFS)."
+        },
+        "agilityBalance": {
+          "type": "number",
+          "description": "Score for agility and balance (weighted 10% of CFS)."
+        },
+        "bodyComposition": {
+          "type": "number",
+          "description": "Score for body composition based on BMI (weighted 10% of CFS)."
         },
         "caloriesBurned": {
           "type": "number",
@@ -152,7 +176,7 @@
         },
         "avatar": {
             "type": "string",
-            "description": "URL to the student's profile picture."
+            "description": "URL to the student's profile picture or their customizable avatar."
         },
         "classroomId": {
           "type": "string",
