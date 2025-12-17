@@ -31,21 +31,20 @@ service cloud.firestore {
     // ------------------------------------------------------------------------
     // Student Profiles
     // ------------------------------------------------------------------------
+    // Rule for individual document access (get, update, delete, create)
     match /students/{studentId} {
        // A parent can read, update, or delete their own child's profile directly by its ID.
-       allow get, update, delete: if isParent(resource.data.parentId);
+       allow get, update, delete: if isSignedIn() && isParent(resource.data.parentId);
        
        // A parent can create a student profile for their child.
-       allow create: if isParent(request.resource.data.parentId);
-       
-       // Collection-level queries (list) are handled by a separate rule below.
-       allow list: if false; 
+       allow create: if isSignedIn() && isParent(request.resource.data.parentId);
     }
     
-    // This rule is separate and applies to collection-level queries.
+    // Rule for collection-level queries (list)
     match /students/{student} {
        // A user can list students only when they are querying for their own children.
-       allow list: if isSignedIn() && request.query.where.parentId == request.auth.uid;
+       // This rule is critical for the dashboard/profile queries to work.
+       allow list: if isSignedIn() && request.query.where[0] == "parentId" && request.query.where[1] == "==" && request.query.where[2] == request.auth.uid;
     }
 
     // ------------------------------------------------------------------------

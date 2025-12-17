@@ -40,17 +40,18 @@ const ProfileUpdateSchema = StudentSchema.partial();
 type ProfileUpdateFormValues = z.infer<typeof ProfileUpdateSchema>;
 
 export default function ProfilePage() {
-  const { user } = useUser();
+  const { user, isUserLoading: isAuthLoading } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
   const [studentId, setStudentId] = useState<string | null>(null);
-
-  // 1. Find the student document ID associated with the parent
+  
+  // This query is the source of the LIST error. We need to ensure it runs ONLY when the user is available.
   const studentQuery = useMemoFirebase(
-    () => user ? query(collection(firestore, 'students'), where('parentId', '==', user.uid), limit(1)) : null,
+    () => (user && firestore) ? query(collection(firestore, 'students'), where('parentId', '==', user.uid), limit(1)) : null,
     [firestore, user]
   );
-  const { data: students, isLoading: isLoadingStudentList } = useCollection<Student>(studentQuery);
+  
+  const { data: students, isLoading: isStudentListLoading, error: studentListError } = useCollection<Student>(studentQuery);
 
   useEffect(() => {
     if (students && students.length > 0) {
@@ -58,19 +59,18 @@ export default function ProfilePage() {
     }
   }, [students]);
 
-  // 2. Fetch the student document using the found ID
+  // Now, fetch the specific student document using its ID. This uses a GET rule.
   const studentDocRef = useMemoFirebase(
-    () => studentId ? doc(firestore, 'students', studentId) : null,
+    () => (firestore && studentId) ? doc(firestore, 'students', studentId) : null,
     [firestore, studentId]
   );
-  const { data: student, isLoading: isLoadingStudentDoc, error } = useDoc<Student>(studentDocRef);
+  const { data: student, isLoading: isStudentDocLoading, error: studentDocError } = useDoc<Student>(studentDocRef);
 
   const form = useForm<ProfileUpdateFormValues>({
     resolver: zodResolver(ProfileUpdateSchema),
     defaultValues: {},
   });
 
-  // 3. Reset form with student data when it loads
   useEffect(() => {
     if (student) {
       form.reset(student);
@@ -82,28 +82,27 @@ export default function ProfilePage() {
       toast({ variant: "destructive", title: "Error", description: "Cannot update profile right now." });
       return;
     }
-
-    // Filter out undefined values so we don't overwrite fields with them
+    
     const updates = Object.fromEntries(
       Object.entries(data).filter(([_, v]) => v !== undefined)
     );
     
-    try {
-      await updateStudent(firestore, studentId, updates);
-      toast({
-        title: "Profile Updated",
-        description: "Your child's profile has been successfully updated.",
+    updateStudent(firestore, studentId, updates)
+      .then(() => {
+        toast({
+          title: "Profile Updated",
+          description: "Your child's profile has been successfully updated.",
+        });
+      })
+      .catch((e) => {
+         // Error is handled by the global emitter in updateStudent
       });
-    } catch (error) {
-      toast({
-        variant: "destructive",
-        title: "Update Failed",
-        description: "An error occurred while saving the profile. Please try again.",
-      });
-    }
   };
+  
+  const isLoading = isAuthLoading || isStudentListLoading || (studentId !== null && isStudentDocLoading);
+  const queryError = studentListError || studentDocError;
 
-  if (isLoadingStudentList || isLoadingStudentDoc) {
+  if (isLoading) {
     return (
       <div className="flex items-center justify-center h-64">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -111,8 +110,12 @@ export default function ProfilePage() {
       </div>
     );
   }
+  
+  if (queryError) {
+     return <Card className="text-center"><CardHeader><CardTitle>Error Loading Profile</CardTitle></CardHeader><CardContent><p className="text-destructive">{queryError.message}</p></CardContent></Card>
+  }
 
-  if (!student && !isLoadingStudentList && !isLoadingStudentDoc) {
+  if (!student && !isLoading) {
     return (
         <Card className="text-center">
             <CardHeader>
@@ -127,11 +130,6 @@ export default function ProfilePage() {
         </Card>
     );
   }
-  
-  if (error) {
-    return <Card className="text-center"><CardHeader><CardTitle>Error</CardTitle></CardHeader><CardContent><p className="text-destructive">{error.message}</p></CardContent></Card>
-  }
-
 
   return (
     <div className="flex flex-col gap-8">
