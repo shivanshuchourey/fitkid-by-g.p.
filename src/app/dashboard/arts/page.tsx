@@ -43,7 +43,7 @@ export default function ArtsPage() {
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="flex flex-col gap-6">
         {academies.map((academy) => (
           <Card key={academy.name} className="flex flex-col overflow-hidden">
             <Image
@@ -58,7 +58,7 @@ export default function ArtsPage() {
               <CardTitle>{academy.name}</CardTitle>
               <CardDescription>{academy.specialty}</CardDescription>
             </CardHeader>
-            <CardContent className="flex-grow flex items-end">
+            <CardContent>
               <Button>View Details</Button>
             </CardContent>
           </Card>

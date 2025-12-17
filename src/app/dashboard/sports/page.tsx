@@ -266,8 +266,7 @@ export default function SportsPage() {
         </DropdownMenu>
       </div>
       
-      <div className="grid gap-8 lg:grid-cols-3">
-        <div className="lg:col-span-2 space-y-8">
+      <div className="flex flex-col gap-8">
             <Card className="bg-gradient-to-tr from-accent/80 to-accent">
                 <CardHeader>
                     <CardTitle className="text-accent-foreground">Weekly Challenge</CardTitle>
@@ -285,55 +284,6 @@ export default function SportsPage() {
                 </CardContent>
             </Card>
 
-            <Card>
-                <CardHeader>
-                    <CardTitle>Video Lessons</CardTitle>
-                    <CardDescription>Beginner to advanced tutorials by experts.</CardDescription>
-                </CardHeader>
-                <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {filteredLessons.length > 0 ? filteredLessons.map(lesson => (
-                        <div key={lesson.title} className="relative group overflow-hidden rounded-lg">
-                             <Image
-                                src={lesson.image}
-                                alt={lesson.title}
-                                width={600}
-                                height={400}
-                                className="w-full h-full object-cover transition-transform group-hover:scale-105"
-                                data-ai-hint={lesson.aiHint}
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-4">
-                                <Badge className="w-fit mb-2">{lesson.sport}</Badge>
-                                <h3 className="font-semibold text-white text-lg">{lesson.title}</h3>
-                                <Link href="/dashboard/streaming" passHref>
-                                  <Button variant="secondary" size="sm" className="mt-2 w-fit">
-                                      <PlayCircle className="mr-2 h-4 w-4"/> Watch Now
-                                  </Button>
-                                </Link>
-                            </div>
-                        </div>
-                    )) : (
-                      <p className="text-muted-foreground col-span-full text-center py-8">No video lessons available for {selectedSport}.</p>
-                    )}
-                </CardContent>
-            </Card>
-
-            <Card className="border-primary/50 border-2">
-                 <CardHeader className="text-center">
-                    <div className="w-fit mx-auto bg-primary/10 p-3 rounded-full mb-2">
-                        <Target className="h-8 w-8 text-primary"/>
-                    </div>
-                    <CardTitle>AI Pose Detection</CardTitle>
-                    <CardDescription>Get real-time feedback on your form and posture. Correct your batting stance, yoga poses, and more!</CardDescription>
-                 </CardHeader>
-                 <CardFooter>
-                    <Button variant="outline" className="w-full" disabled>
-                        Coming Soon
-                    </Button>
-                 </CardFooter>
-            </Card>
-
-        </div>
-        <div className="space-y-8">
              <Card>
                 <CardHeader>
                     <CardTitle>Your Progress</CardTitle>
@@ -381,14 +331,60 @@ export default function SportsPage() {
                     ))}
                 </CardContent>
             </Card>
-        </div>
-      </div>
+
+            <Card>
+                <CardHeader>
+                    <CardTitle>Video Lessons</CardTitle>
+                    <CardDescription>Beginner to advanced tutorials by experts.</CardDescription>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-4">
+                    {filteredLessons.length > 0 ? filteredLessons.map(lesson => (
+                        <div key={lesson.title} className="relative group overflow-hidden rounded-lg">
+                             <Image
+                                src={lesson.image}
+                                alt={lesson.title}
+                                width={600}
+                                height={400}
+                                className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                                data-ai-hint={lesson.aiHint}
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-4">
+                                <Badge className="w-fit mb-2">{lesson.sport}</Badge>
+                                <h3 className="font-semibold text-white text-lg">{lesson.title}</h3>
+                                <Link href="/dashboard/streaming" passHref>
+                                  <Button variant="secondary" size="sm" className="mt-2 w-fit">
+                                      <PlayCircle className="mr-2 h-4 w-4"/> Watch Now
+                                  </Button>
+                                </Link>
+                            </div>
+                        </div>
+                    )) : (
+                      <p className="text-muted-foreground col-span-full text-center py-8">No video lessons available for {selectedSport}.</p>
+                    )}
+                </CardContent>
+            </Card>
+
+            <Card className="border-primary/50 border-2">
+                 <CardHeader className="text-center">
+                    <div className="w-fit mx-auto bg-primary/10 p-3 rounded-full mb-2">
+                        <Target className="h-8 w-8 text-primary"/>
+                    </div>
+                    <CardTitle>AI Pose Detection</CardTitle>
+                    <CardDescription>Get real-time feedback on your form and posture. Correct your batting stance, yoga poses, and more!</CardDescription>
+                 </CardHeader>
+                 <CardFooter>
+                    <Button variant="outline" className="w-full" disabled>
+                        Coming Soon
+                    </Button>
+                 </CardFooter>
+            </Card>
+
        <Card>
           <CardHeader>
             <CardTitle>Browse Academies & Live Classes</CardTitle>
             <CardDescription>Find certified coaches and professional training programs.</CardDescription>
           </CardHeader>
-          <CardContent className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <CardContent className="flex flex-col gap-6">
             {filteredAcademies.length > 0 ? filteredAcademies.map((academy) => (
               <Card key={academy.name} className="flex flex-col overflow-hidden">
                 <Image
@@ -412,6 +408,7 @@ export default function SportsPage() {
             )}
           </CardContent>
         </Card>
+      </div>
     </div>
   );
 }

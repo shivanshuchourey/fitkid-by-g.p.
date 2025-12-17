@@ -104,6 +104,13 @@ const features = [
     href: "/dashboard/games",
     color: "from-teal-400 to-teal-600",
   },
+    {
+    title: "Sports",
+    description: "Explore sports academies and activities.",
+    Icon: SportsIcon,
+    href: "/dashboard/sports",
+    color: "from-indigo-400 to-indigo-600",
+},
   {
     title: "Arts",
     description: "Discover creative arts and craft classes.",
@@ -119,14 +126,6 @@ const features = [
     color: "from-rose-400 to-rose-600",
   },
 ];
-
-const sportsFeature = {
-    title: "Sports",
-    description: "Explore sports academies and activities.",
-    Icon: SportsIcon,
-    href: "/dashboard/sports",
-    color: "from-indigo-400 to-indigo-600",
-};
 
 const todaySchedule = [
     { time: "9:00 AM", subject: "Math - Algebra", status: "Finished" },
@@ -152,7 +151,7 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      <div className="space-y-6">
+      <div className="flex flex-col gap-6">
         <Link href="/dashboard/health-fitness">
           <Card className="bg-gradient-to-br from-pink-400 to-rose-500 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
             <CardHeader>
@@ -218,36 +217,24 @@ export default function DashboardPage() {
             </div>
           </CardContent>
         </Card>
-      </div>
-
-       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Link href={sportsFeature.href} className="group">
-                <Card className="h-full hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-gradient-to-br from-accent to-purple-500 text-white">
-                    <CardContent className="p-6 flex flex-col items-center justify-center text-center h-full">
-                        <sportsFeature.Icon className="h-20 w-20" />
-                        <p className="mt-4 font-bold text-2xl">{sportsFeature.title}</p>
-                        <p className="text-sm text-indigo-100 mt-1 h-8">
-                        {sportsFeature.description}
-                        </p>
-                    </CardContent>
+        
+        {features.map((feature) => (
+            <Link href={feature.href} key={feature.title} className="group">
+                <Card className="h-full hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                <CardContent className="p-4 flex items-center gap-4">
+                    <div className={`p-2.5 rounded-full bg-gradient-to-br ${feature.color}`}>
+                    <feature.Icon className="h-8 w-8 text-white" />
+                    </div>
+                    <div>
+                        <p className="font-semibold text-base group-hover:text-primary transition-colors">{feature.title}</p>
+                        <p className="text-sm text-muted-foreground">{feature.description}</p>
+                    </div>
+                </CardContent>
                 </Card>
             </Link>
+            ))}
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                {features.slice(0, 6).map((feature) => (
-                <Link href={feature.href} key={feature.title} className="group">
-                    <Card className="h-full hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                    <CardContent className="p-3 flex flex-col items-center text-center justify-center h-full">
-                        <div className={`p-2.5 rounded-full bg-gradient-to-br ${feature.color}`}>
-                        <feature.Icon className="h-8 w-8 text-white" />
-                        </div>
-                        <p className="mt-2 font-semibold text-sm group-hover:text-primary transition-colors">{feature.title}</p>
-                    </CardContent>
-                    </Card>
-                </Link>
-                ))}
-            </div>
-        </div>
+      </div>
     </div>
   );
 }

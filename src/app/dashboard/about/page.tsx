@@ -105,8 +105,7 @@ export default function AboutPage() {
           <HeartPulse className="h-7 w-7 text-primary" />
           Daily Fitness Profile
         </h2>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <Card className="lg:col-span-1">
+            <Card>
               <CardHeader>
                 <CardTitle>Fitness Score</CardTitle>
                 <CardDescription>
@@ -146,7 +145,7 @@ export default function AboutPage() {
               </CardContent>
             </Card>
 
-            <Card className="lg:col-span-2">
+            <Card>
               <CardHeader>
                 <CardTitle>Daily Exercises</CardTitle>
                 <CardDescription>
@@ -181,14 +180,13 @@ export default function AboutPage() {
                 ))}
               </CardContent>
             </Card>
-          </div>
 
            <Card>
             <CardHeader>
                 <CardTitle className="flex items-center gap-2"><Utensils /> Nutrition Tracker</CardTitle>
                 <CardDescription>Log daily meals to monitor calorie intake.</CardDescription>
             </CardHeader>
-            <CardContent className="grid gap-6 md:grid-cols-2">
+            <CardContent className="flex flex-col gap-6">
                 <form onSubmit={handleAddMeal} className="space-y-4">
                     <div>
                       <Label htmlFor="mealType">Meal Type</Label>
@@ -231,7 +229,6 @@ export default function AboutPage() {
             </CardContent>
            </Card>
 
-          <div className="grid gap-6 md:grid-cols-2">
              <Card>
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2"><GlassWater /> Hydration Tracker</CardTitle>
@@ -265,7 +262,6 @@ export default function AboutPage() {
                     </div>
                 </CardContent>
               </Card>
-          </div>
 
            <Card>
             <CardHeader>

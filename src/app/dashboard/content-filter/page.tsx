@@ -38,7 +38,7 @@ export default function ContentFilterPage() {
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="flex flex-col gap-6">
         <Card>
           <CardHeader>
             <CardTitle>Allowed Content Categories</CardTitle>

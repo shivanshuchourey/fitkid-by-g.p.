@@ -89,90 +89,88 @@ export default function HealthFitnessPage() {
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <Card className="lg:col-span-1">
-          <CardHeader>
-            <CardTitle>Fitness Score</CardTitle>
-            <CardDescription>
-              Complete exercises to boost your score!
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col items-center justify-center gap-4 text-center">
-            <div className="relative h-32 w-32">
-              <svg className="h-full w-full" viewBox="0 0 36 36">
-                <path
-                  className="text-gray-200 stroke-current"
-                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                  fill="none"
-                  strokeWidth="3"
-                />
-                <path
-                  className="text-primary stroke-current"
-                  strokeDasharray={`${(fitnessScore / 1000) * 100}, 100`}
-                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                  fill="none"
-                  strokeLinecap="round"
-                  strokeWidth="3"
-                  transform="rotate(-90 18 18)"
-                />
-              </svg>
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-4xl font-bold text-primary">
-                  {fitnessScore}
-                </span>
-                <span className="text-xs text-muted-foreground">Points</span>
-              </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>Fitness Score</CardTitle>
+          <CardDescription>
+            Complete exercises to boost your score!
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col items-center justify-center gap-4 text-center">
+          <div className="relative h-32 w-32">
+            <svg className="h-full w-full" viewBox="0 0 36 36">
+              <path
+                className="text-gray-200 stroke-current"
+                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                fill="none"
+                strokeWidth="3"
+              />
+              <path
+                className="text-primary stroke-current"
+                strokeDasharray={`${(fitnessScore / 1000) * 100}, 100`}
+                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                fill="none"
+                strokeLinecap="round"
+                strokeWidth="3"
+                transform="rotate(-90 18 18)"
+              />
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <span className="text-4xl font-bold text-primary">
+                {fitnessScore}
+              </span>
+              <span className="text-xs text-muted-foreground">Points</span>
             </div>
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Flame className="h-5 w-5 text-orange-500" />
-              <span>{caloriesBurned} Calories Burned Today</span>
-            </div>
-          </CardContent>
-        </Card>
+          </div>
+          <div className="flex items-center gap-2 text-muted-foreground">
+            <Flame className="h-5 w-5 text-orange-500" />
+            <span>{caloriesBurned} Calories Burned Today</span>
+          </div>
+        </CardContent>
+      </Card>
 
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle>Daily Exercises</CardTitle>
-            <CardDescription>
-              Complete these daily challenges to earn points.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {exercises.map((exercise) => (
-              <div
-                key={exercise.name}
-                className="flex items-center justify-between p-4 rounded-lg bg-secondary/50"
-              >
-                <div className="flex items-center gap-4">
-                  <span className="text-3xl">{exercise.icon}</span>
-                  <div>
-                    <p className="font-semibold">{exercise.name}</p>
-                    <p className="text-sm text-muted-foreground">
-                      {exercise.duration}
-                    </p>
-                  </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>Daily Exercises</CardTitle>
+          <CardDescription>
+            Complete these daily challenges to earn points.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {exercises.map((exercise) => (
+            <div
+              key={exercise.name}
+              className="flex items-center justify-between p-4 rounded-lg bg-secondary/50"
+            >
+              <div className="flex items-center gap-4">
+                <span className="text-3xl">{exercise.icon}</span>
+                <div>
+                  <p className="font-semibold">{exercise.name}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {exercise.duration}
+                  </p>
                 </div>
-                <Button
-                  onClick={() => handleLogExercise(exercise.points)}
-                  size="sm"
-                  variant="outline"
-                  className="bg-accent text-accent-foreground hover:bg-accent/90"
-                >
-                  <Zap className="mr-2 h-4 w-4" />
-                  Log It! (+{exercise.points} pts)
-                </Button>
               </div>
-            ))}
-          </CardContent>
-        </Card>
-      </div>
+              <Button
+                onClick={() => handleLogExercise(exercise.points)}
+                size="sm"
+                variant="outline"
+                className="bg-accent text-accent-foreground hover:bg-accent/90"
+              >
+                <Zap className="mr-2 h-4 w-4" />
+                Log It! (+{exercise.points} pts)
+              </Button>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
 
-       <Card>
+      <Card>
         <CardHeader>
             <CardTitle className="flex items-center gap-2"><Utensils /> Nutrition Tracker</CardTitle>
             <CardDescription>Log daily meals to monitor calorie intake.</CardDescription>
         </CardHeader>
-        <CardContent className="grid gap-6 md:grid-cols-2">
+        <CardContent className="flex flex-col gap-6">
             <form onSubmit={handleAddMeal} className="space-y-4">
                 <div>
                   <Label htmlFor="mealType">Meal Type</Label>
@@ -215,8 +213,7 @@ export default function HealthFitnessPage() {
         </CardContent>
        </Card>
 
-      <div className="grid gap-6 md:grid-cols-2">
-         <Card>
+        <Card>
             <CardHeader>
                 <CardTitle className="flex items-center gap-2"><GlassWater /> Hydration Tracker</CardTitle>
                 <CardDescription>Aim for at least 8 glasses of water a day.</CardDescription>
@@ -233,7 +230,7 @@ export default function HealthFitnessPage() {
                 </Button>
             </CardContent>
          </Card>
-          <Card>
+        <Card>
             <CardHeader>
                 <CardTitle className="flex items-center gap-2"><BedDouble /> Sleep Log</CardTitle>
                 <CardDescription>Ensure your child gets enough rest.</CardDescription>
@@ -248,8 +245,7 @@ export default function HealthFitnessPage() {
                     <Button>Log Sleep</Button>
                 </div>
             </CardContent>
-          </Card>
-      </div>
+        </Card>
 
        <Card>
         <CardHeader>
@@ -291,5 +287,3 @@ export default function HealthFitnessPage() {
     </div>
   );
 }
-
-    

@@ -56,8 +56,7 @@ export default function StreamingPage() {
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+      <div className="flex flex-col gap-6">
           <Card className="overflow-hidden">
             <CardHeader className="flex-row items-center justify-between">
                <div>
@@ -88,9 +87,7 @@ export default function StreamingPage() {
               )}
             </CardContent>
           </Card>
-        </div>
 
-        <div className="flex flex-col gap-6">
           <Card className="overflow-hidden">
              <CardHeader>
                   <CardTitle className="text-base">Student View</CardTitle>
@@ -132,7 +129,6 @@ export default function StreamingPage() {
               </Button>
             </CardContent>
           </Card>
-        </div>
       </div>
     </div>
   );

@@ -28,7 +28,7 @@ export default function VideosPage() {
         </h1>
         <p className="text-muted-foreground">
           A curated library of fun and educational videos for your child.
-        </p>
+        </p>      
       </div>
 
       <Card>
@@ -38,7 +38,7 @@ export default function VideosPage() {
             Browse through the available videos below.
           </CardDescription>
         </CardHeader>
-        <CardContent className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <CardContent className="flex flex-col gap-6">
           {videos.map((video) => (
             <Card key={video.title} className="overflow-hidden group">
                 <div className="aspect-video w-full bg-slate-100 rounded-lg overflow-hidden relative">
