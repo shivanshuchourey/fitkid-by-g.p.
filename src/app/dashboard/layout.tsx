@@ -21,7 +21,6 @@ import {
   Hourglass,
   Filter,
   User,
-  HelpCircle,
   Info,
   UserPlus,
   HeartPulse,
@@ -48,6 +47,7 @@ import { useAuth } from "@/firebase";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
+  { href: "/dashboard/profile", icon: User, label: "Profile" },
   { href: "/dashboard/registration", icon: UserPlus, label: "Registration" },
   { href: "/dashboard/streaming", icon: Video, label: "Live Stream" },
   { href: "/dashboard/recordings", icon: FolderClock, label: "Recordings" },
