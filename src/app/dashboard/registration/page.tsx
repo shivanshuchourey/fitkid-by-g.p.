@@ -33,7 +33,7 @@ import type { Student } from "@/lib/types";
 // We can omit fields that are auto-generated or not set at registration
 const RegistrationSchema = StudentSchema.omit({ 
     id: true, 
-    fitnessScore: true, 
+    comprehensiveFitnessScore: true, 
     caloriesBurned: true, 
     classroomId: true, // Will be assigned by teacher
     parentId: true, // Will be assigned based on creator
@@ -41,6 +41,12 @@ const RegistrationSchema = StudentSchema.omit({
     attendance: true,
     performance: true,
     avatar: true,
+    cardioEndurance: true,
+    muscularStrength: true,
+    muscleEndurance: true,
+    flexibility: true,
+    agilityBalance: true,
+    bodyComposition: true,
 });
 
 type RegistrationFormValues = z.infer<typeof RegistrationSchema>;
@@ -88,7 +94,6 @@ export default function RegistrationPage() {
       ...data,
       parentId: auth.currentUser.uid, // Creator is the parent
       classroomId: "default-classroom", // Placeholder
-      fitnessScore: 0,
       caloriesBurned: 0,
       height: Number(data.height) || 0,
       weight: Number(data.weight) || 0,
@@ -183,7 +188,7 @@ export default function RegistrationPage() {
                   </FormItem>
                 )}
               />
-              <div className="grid grid-cols-2 gap-4">
+              <div className="flex flex-col gap-4">
                 <FormField
                     control={form.control}
                     name="class"
@@ -312,7 +317,7 @@ export default function RegistrationPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="flex flex-col gap-4">
                 <FormField
                     control={form.control}
                     name="height"
@@ -320,7 +325,7 @@ export default function RegistrationPage() {
                     <FormItem>
                         <FormLabel>Height (cm)</FormLabel>
                         <FormControl>
-                            <Input type="number" placeholder="e.g. 140" {...field} onChange={e => field.onChange(e.target.valueAsNumber)} />
+                            <Input type="number" placeholder="e.g. 140" {...field} onChange={e => field.onChange(e.target.valueAsNumber || 0)} />
                         </FormControl>
                         <FormMessage />
                     </FormItem>
@@ -333,7 +338,7 @@ export default function RegistrationPage() {
                     <FormItem>
                         <FormLabel>Weight (kg)</FormLabel>
                         <FormControl>
-                            <Input type="number" placeholder="e.g. 35" {...field} onChange={e => field.onChange(e.target.valueAsNumber)} />
+                            <Input type="number" placeholder="e.g. 35" {...field} onChange={e => field.onChange(e.target.valueAsNumber || 0)} />
                         </FormControl>
                         <FormMessage />
                     </FormItem>
@@ -387,3 +392,5 @@ export default function RegistrationPage() {
     </div>
   );
 }
+
+    
