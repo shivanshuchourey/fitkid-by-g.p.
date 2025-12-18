@@ -105,10 +105,16 @@ export default function RegistrationPage() {
       sportsPreference: data.sportsPreference || undefined,
     };
 
+    // Firestore does not allow `undefined` values. We need to clean the object.
+    const cleanedStudentData = Object.fromEntries(
+      Object.entries(studentData).filter(([, value]) => value !== undefined)
+    );
+
+
     try {
       // addStudent is non-blocking, so we don't await it here.
       // It handles its own errors internally.
-      addStudent(firestore, studentData);
+      addStudent(firestore, cleanedStudentData);
 
       toast({
         title: "Registration Submitted",
