@@ -89,14 +89,20 @@ export default function RegistrationPage() {
       return;
     }
     
-    // Enrich student data with parent/teacher ID
+    // Enrich student data with parent/teacher ID and default values
     const studentData: Omit<Student, 'id'> = {
       ...data,
       parentId: auth.currentUser.uid, // Creator is the parent
       classroomId: "default-classroom", // Placeholder
       caloriesBurned: 0,
-      height: Number(data.height) || 0,
-      weight: Number(data.weight) || 0,
+      height: Number(data.height) || undefined,
+      weight: Number(data.weight) || undefined,
+      rollNo: data.rollNo || undefined,
+      schoolId: data.schoolId || undefined,
+      address: data.address || undefined,
+      emergencyContact: data.emergencyContact || undefined,
+      medicalNotes: data.medicalNotes || undefined,
+      sportsPreference: data.sportsPreference || undefined,
     };
 
     try {
