@@ -235,6 +235,51 @@
         "message",
         "timestamp"
       ]
+    },
+    "Story": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Story",
+      "type": "object",
+      "description": "Represents a short story or moment about a student, created by a teacher or parent.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the story."
+        },
+        "studentId": {
+          "type": "string",
+          "description": "The ID of the student this story is about."
+        },
+        "parentId": {
+          "type": "string",
+          "description": "The ID of the parent associated with the student."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the story."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the image for the story."
+        },
+        "aiHint": {
+          "type": "string",
+          "description": "A hint for AI image generation services."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the story was created."
+        }
+      },
+      "required": [
+        "id",
+        "studentId",
+        "parentId",
+        "title",
+        "imageUrl",
+        "timestamp"
+      ]
     }
   },
   "auth": {
@@ -243,5 +288,24 @@
       "anonymous"
     ]
   },
-  "firestore": {}
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/User"
+      },
+      "description": "Stores public profiles for all application users."
+    },
+    "/students/{studentId}": {
+      "schema": {
+        "$ref": "#/entities/Student"
+      },
+      "description": "Stores detailed profiles for each student."
+    },
+    "/students/{studentId}/stories/{storyId}": {
+      "schema": {
+        "$ref": "#/entities/Story"
+      },
+      "description": "Stores stories or moments related to a specific student."
+    }
+  }
 }
