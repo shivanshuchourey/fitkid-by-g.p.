@@ -106,19 +106,22 @@ export default function RegistrationPage() {
     };
 
     try {
-      await addStudent(firestore, studentData);
+      // addStudent is non-blocking, so we don't await it here.
+      // It handles its own errors internally.
+      addStudent(firestore, studentData);
+
       toast({
-        title: "Registration Successful",
-        description: `${data.fullName} has been added as a new student.`,
+        title: "Registration Submitted",
+        description: `${data.fullName} is being added as a new student.`,
       });
       form.reset();
     } catch (error) {
-       // The error is already logged and emitted by addStudent function
-       // Just show a user-friendly toast.
+       // This catch block might not even be necessary if addStudent handles all errors.
+       // However, we can keep it for any synchronous errors that might occur during data prep.
        toast({
         variant: "destructive",
         title: "Registration Failed",
-        description: "An error occurred while saving the student data. Check console for details.",
+        description: "An unexpected error occurred. Check the console for details.",
       });
     }
   };
