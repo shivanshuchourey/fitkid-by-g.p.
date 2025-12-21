@@ -70,8 +70,8 @@ export default function RegistrationPage() {
       email: "",
       address: "",
       emergencyContact: "",
-      height: 0,
-      weight: 0,
+      height: undefined,
+      weight: undefined,
       medicalNotes: "",
       sportsPreference: "",
     },
@@ -89,12 +89,19 @@ export default function RegistrationPage() {
       return;
     }
     
-    // Enrich student data with parent/teacher ID and default values
     const studentData: Omit<Student, 'id'> = {
       ...data,
       parentId: auth.currentUser.uid,
       classroomId: "default-classroom", // Placeholder
-      caloriesBurned: 0,
+      height: data.height || 0,
+      weight: data.weight || 0,
+      rollNo: data.rollNo || "",
+      schoolId: data.schoolId || "",
+      address: data.address || "",
+      emergencyContact: data.emergencyContact || "",
+      medicalNotes: data.medicalNotes || "",
+      sportsPreference: data.sportsPreference || "",
+      // Required gamification/fitness fields
       comprehensiveFitnessScore: 0,
       cardioEndurance: 0,
       muscularStrength: 0,
@@ -102,38 +109,30 @@ export default function RegistrationPage() {
       flexibility: 0,
       agilityBalance: 0,
       bodyComposition: 0,
+      caloriesBurned: 0,
+      performance: "average",
+      injuryReports: "",
+      attendance: 0,
       avatar: `https://api.dicebear.com/8.x/adventurer/svg?seed=${data.fullName}`,
-      height: Number(data.height) || 0,
-      weight: Number(data.weight) || 0,
-      rollNo: data.rollNo || "",
-      schoolId: data.schoolId || "",
-      address: data.address || "",
-      emergencyContact: data.emergencyContact || "",
-      medicalNotes: data.medicalNotes || "",
-      sportsPreference: data.sportsPreference || "",
-      performance: data.performance || "average",
-      injuryReports: data.injuryReports || "",
-      attendance: data.attendance || 0,
     };
 
-    try {
-      // addStudent is non-blocking, so we don't await it here.
-      // It handles its own errors internally.
-      addStudent(firestore, studentData);
+    // Remove any keys that have an undefined value, as Firestore doesn't support them.
+    Object.keys(studentData).forEach(key => {
+      if (studentData[key as keyof typeof studentData] === undefined) {
+        delete studentData[key as keyof typeof studentData];
+      }
+    });
 
-      toast({
-        title: "Registration Submitted",
-        description: `${data.fullName} is being added as a new student.`,
-      });
-      form.reset();
-    } catch (error) {
-       toast({
-        variant: "destructive",
-        title: "Registration Failed",
-        description: "An unexpected error occurred. Check the console for details.",
-      });
-    }
+    addStudent(firestore, studentData);
+
+    toast({
+      title: "Registration Submitted",
+      description: `${data.fullName} is being added as a new student.`,
+    });
+    form.reset();
   };
+
+  const servicesReady = !!firestore && !!auth;
 
   return (
     <div className="flex flex-col gap-8">
@@ -343,7 +342,7 @@ export default function RegistrationPage() {
                     <FormItem>
                         <FormLabel>Height (cm)</FormLabel>
                         <FormControl>
-                            <Input type="number" placeholder="e.g. 140" {...field} onChange={e => field.onChange(e.target.valueAsNumber || 0)} value={field.value ?? 0} />
+                            <Input type="number" placeholder="e.g. 140" {...field} onChange={e => field.onChange(e.target.valueAsNumber || undefined)} value={field.value ?? ''} />
                         </FormControl>
                         <FormMessage />
                     </FormItem>
@@ -356,7 +355,7 @@ export default function RegistrationPage() {
                     <FormItem>
                         <FormLabel>Weight (kg)</FormLabel>
                         <FormControl>
-                            <Input type="number" placeholder="e.g. 35" {...field} onChange={e => field.onChange(e.target.valueAsNumber || 0)} value={field.value ?? 0} />
+                            <Input type="number" placeholder="e.g. 35" {...field} onChange={e => field.onChange(e.target.valueAsNumber || undefined)} value={field.value ?? ''} />
                         </FormControl>
                         <FormMessage />
                     </FormItem>
@@ -392,7 +391,7 @@ export default function RegistrationPage() {
             </CardContent>
           </Card>
           
-          <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+          <Button type="submit" size="lg" className="w-full" disabled={isSubmitting || !servicesReady}>
              {isSubmitting ? (
                 <>
                     <Loader2 className="mr-2 h-5 w-5 animate-spin" />
