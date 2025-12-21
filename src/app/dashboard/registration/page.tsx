@@ -92,24 +92,25 @@ export default function RegistrationPage() {
     // Enrich student data with parent/teacher ID and default values
     const studentData: Omit<Student, 'id'> = {
       ...data,
-      parentId: auth.currentUser.uid, // Creator is the parent
+      parentId: auth.currentUser.uid,
       classroomId: "default-classroom", // Placeholder
       caloriesBurned: 0,
-      height: Number(data.height) || undefined,
-      weight: Number(data.weight) || undefined,
-      rollNo: data.rollNo || undefined,
-      schoolId: data.schoolId || undefined,
-      address: data.address || undefined,
-      emergencyContact: data.emergencyContact || undefined,
-      medicalNotes: data.medicalNotes || undefined,
-      sportsPreference: data.sportsPreference || undefined,
+      comprehensiveFitnessScore: 0,
+      cardioEndurance: 0,
+      muscularStrength: 0,
+      muscleEndurance: 0,
+      flexibility: 0,
+      agilityBalance: 0,
+      bodyComposition: 0,
+      avatar: `https://api.dicebear.com/8.x/adventurer/svg?seed=${data.fullName}`,
+      height: Number(data.height) || 0,
+      weight: Number(data.weight) || 0,
     };
 
     // Firestore does not allow `undefined` values. We need to clean the object.
     const cleanedStudentData = Object.fromEntries(
-      Object.entries(studentData).filter(([, value]) => value !== undefined)
+      Object.entries(studentData).filter(([_, value]) => value !== undefined && value !== null && value !== '')
     );
-
 
     try {
       // addStudent is non-blocking, so we don't await it here.
@@ -122,8 +123,6 @@ export default function RegistrationPage() {
       });
       form.reset();
     } catch (error) {
-       // This catch block might not even be necessary if addStudent handles all errors.
-       // However, we can keep it for any synchronous errors that might occur during data prep.
        toast({
         variant: "destructive",
         title: "Registration Failed",
@@ -224,7 +223,7 @@ export default function RegistrationPage() {
                     <FormItem>
                         <FormLabel>रोल नंबर (Roll no.)</FormLabel>
                         <FormControl>
-                            <Input placeholder="e.g. 21" {...field} />
+                            <Input placeholder="e.g. 21" {...field} value={field.value ?? ''}/>
                         </FormControl>
                         <FormMessage />
                     </FormItem>
@@ -238,7 +237,7 @@ export default function RegistrationPage() {
                   <FormItem>
                     <FormLabel>School ID / Registration no.</FormLabel>
                     <FormControl>
-                      <Input placeholder="Enter school registration number" {...field} />
+                      <Input placeholder="Enter school registration number" {...field} value={field.value ?? ''}/>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -302,7 +301,7 @@ export default function RegistrationPage() {
                   <FormItem>
                     <FormLabel>घर का पता (Home Address)</FormLabel>
                     <FormControl>
-                      <Textarea placeholder="Enter home address (optional, for emergencies)" {...field} />
+                      <Textarea placeholder="Enter home address (optional, for emergencies)" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -315,7 +314,7 @@ export default function RegistrationPage() {
                   <FormItem>
                     <FormLabel>Emergency Contact</FormLabel>
                     <FormControl>
-                      <Input type="tel" placeholder="Enter another emergency number" {...field} />
+                      <Input type="tel" placeholder="Enter another emergency number" {...field} value={field.value ?? ''}/>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -340,7 +339,7 @@ export default function RegistrationPage() {
                     <FormItem>
                         <FormLabel>Height (cm)</FormLabel>
                         <FormControl>
-                            <Input type="number" placeholder="e.g. 140" {...field} onChange={e => field.onChange(e.target.valueAsNumber || 0)} />
+                            <Input type="number" placeholder="e.g. 140" {...field} onChange={e => field.onChange(e.target.valueAsNumber || 0)} value={field.value ?? 0} />
                         </FormControl>
                         <FormMessage />
                     </FormItem>
@@ -353,7 +352,7 @@ export default function RegistrationPage() {
                     <FormItem>
                         <FormLabel>Weight (kg)</FormLabel>
                         <FormControl>
-                            <Input type="number" placeholder="e.g. 35" {...field} onChange={e => field.onChange(e.target.valueAsNumber || 0)} />
+                            <Input type="number" placeholder="e.g. 35" {...field} onChange={e => field.onChange(e.target.valueAsNumber || 0)} value={field.value ?? 0} />
                         </FormControl>
                         <FormMessage />
                     </FormItem>
@@ -367,7 +366,7 @@ export default function RegistrationPage() {
                   <FormItem>
                     <FormLabel>Medical notes / Allergies / Special Conditions</FormLabel>
                     <FormControl>
-                      <Textarea placeholder="e.g. Asthma, heart issue, injury history" {...field} />
+                      <Textarea placeholder="e.g. Asthma, heart issue, injury history" {...field} value={field.value ?? ''}/>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -380,7 +379,7 @@ export default function RegistrationPage() {
                   <FormItem>
                     <FormLabel>Sports Preference / Skills</FormLabel>
                     <FormControl>
-                      <Input placeholder="Which sport does the child want to learn?" {...field} />
+                      <Input placeholder="Which sport does the child want to learn?" {...field} value={field.value ?? ''}/>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -407,5 +406,3 @@ export default function RegistrationPage() {
     </div>
   );
 }
-
-    

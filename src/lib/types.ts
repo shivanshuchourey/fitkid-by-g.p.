@@ -43,7 +43,7 @@ export const StorySchema = z.object({
   parentId: z.string(),
   title: z.string(),
   imageUrl: z.string(),
-  aiHint: z.string().optional(),
+aiHint: z.string().optional(),
   timestamp: z.string(), // Using ISO string for timestamps
 });
 
