@@ -34,6 +34,12 @@ import type { Student } from "@/lib/types";
 const RegistrationSchema = StudentSchema.omit({ 
     id: true, 
     comprehensiveFitnessScore: true, 
+    cardioEndurance: true,
+    muscularStrength: true,
+    muscleEndurance: true,
+    flexibility: true,
+    agilityBalance: true,
+    bodyComposition: true,
     caloriesBurned: true, 
     classroomId: true, // Will be assigned by teacher
     parentId: true, // Will be assigned based on creator
@@ -41,12 +47,6 @@ const RegistrationSchema = StudentSchema.omit({
     attendance: true,
     performance: true,
     avatar: true,
-    cardioEndurance: true,
-    muscularStrength: true,
-    muscleEndurance: true,
-    flexibility: true,
-    agilityBalance: true,
-    bodyComposition: true,
 });
 
 type RegistrationFormValues = z.infer<typeof RegistrationSchema>;
@@ -79,7 +79,7 @@ export default function RegistrationPage() {
 
   const { isSubmitting } = form.formState;
 
-  const onSubmit: SubmitHandler<RegistrationFormValues> = async (data) => {
+  const onSubmit: SubmitHandler<RegistrationFormValues> = (data) => {
     if (!firestore || !auth?.currentUser) {
       toast({
         variant: "destructive",
@@ -95,6 +95,7 @@ export default function RegistrationPage() {
       classroomId: "default-classroom", // Placeholder
       height: data.height || 0,
       weight: data.weight || 0,
+      // Optional fields
       rollNo: data.rollNo || "",
       schoolId: data.schoolId || "",
       address: data.address || "",
@@ -116,23 +117,14 @@ export default function RegistrationPage() {
       avatar: `https://api.dicebear.com/8.x/adventurer/svg?seed=${data.fullName}`,
     };
 
-    // Remove any keys that have an undefined value, as Firestore doesn't support them.
-    Object.keys(studentData).forEach(key => {
-      if (studentData[key as keyof typeof studentData] === undefined) {
-        delete studentData[key as keyof typeof studentData];
-      }
-    });
-
     addStudent(firestore, studentData);
 
     toast({
       title: "Registration Submitted",
-      description: `${data.fullName} is being added as a new student.`,
+      description: `${data.fullName} has been registered successfully.`,
     });
     form.reset();
   };
-
-  const servicesReady = !!firestore && !!auth;
 
   return (
     <div className="flex flex-col gap-8">
@@ -342,7 +334,7 @@ export default function RegistrationPage() {
                     <FormItem>
                         <FormLabel>Height (cm)</FormLabel>
                         <FormControl>
-                            <Input type="number" placeholder="e.g. 140" {...field} onChange={e => field.onChange(e.target.valueAsNumber || undefined)} value={field.value ?? ''} />
+                            <Input type="number" placeholder="e.g. 140" {...field} onChange={e => field.onChange(e.target.valueAsNumber || 0)} value={field.value ?? ''} />
                         </FormControl>
                         <FormMessage />
                     </FormItem>
@@ -355,7 +347,7 @@ export default function RegistrationPage() {
                     <FormItem>
                         <FormLabel>Weight (kg)</FormLabel>
                         <FormControl>
-                            <Input type="number" placeholder="e.g. 35" {...field} onChange={e => field.onChange(e.target.valueAsNumber || undefined)} value={field.value ?? ''} />
+                            <Input type="number" placeholder="e.g. 35" {...field} onChange={e => field.onChange(e.target.valueAsNumber || 0)} value={field.value ?? ''} />
                         </FormControl>
                         <FormMessage />
                     </FormItem>
@@ -391,7 +383,7 @@ export default function RegistrationPage() {
             </CardContent>
           </Card>
           
-          <Button type="submit" size="lg" className="w-full" disabled={isSubmitting || !servicesReady}>
+          <Button type="submit" size="lg" className="w-full" disabled={isSubmitting || !auth}>
              {isSubmitting ? (
                 <>
                     <Loader2 className="mr-2 h-5 w-5 animate-spin" />
