@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Heart, Dumbbell, Zap, Stretch, Wind, Weight, Download } from "lucide-react";
+import { Heart, Dumbbell, Zap, StretchVertical, Wind, Weight, Download } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { useCollection, useUser, useFirestore, useMemoFirebase } from "@/firebase";
 import { collection, query, where, limit } from "firebase/firestore";
@@ -45,7 +45,7 @@ const fitnessComponents = [
     { key: 'cardioEndurance', label: 'Cardio Endurance', Icon: Heart, color: 'hsl(var(--chart-1))', description: "via 20m PACER Test" },
     { key: 'muscularStrength', label: 'Muscular Strength', Icon: Dumbbell, color: 'hsl(var(--chart-2))', description: "via Push-ups & Long Jump" },
     { key: 'muscleEndurance', label: 'Muscle Endurance', Icon: Zap, color: 'hsl(var(--chart-3))', description: "via Sit-ups & Wall Sits" },
-    { key: 'flexibility', label: 'Flexibility', Icon: Stretch, color: 'hsl(var(--chart-4))', description: "via Sit-and-Reach Test" },
+    { key: 'flexibility', label: 'Flexibility', Icon: StretchVertical, color: 'hsl(var(--chart-4))', description: "via Sit-and-Reach Test" },
     { key: 'agilityBalance', label: 'Agility & Balance', Icon: Wind, color: 'hsl(var(--chart-5))', description: "via 4x10m Shuttle Run" },
     { key: 'bodyComposition', label: 'Body Composition', Icon: Weight, color: 'hsl(var(--primary))', description: "via BMI Percentile" },
 ] as const;
