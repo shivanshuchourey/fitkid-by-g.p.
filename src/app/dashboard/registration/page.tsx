@@ -105,17 +105,21 @@ export default function RegistrationPage() {
       avatar: `https://api.dicebear.com/8.x/adventurer/svg?seed=${data.fullName}`,
       height: Number(data.height) || 0,
       weight: Number(data.weight) || 0,
+      rollNo: data.rollNo || "",
+      schoolId: data.schoolId || "",
+      address: data.address || "",
+      emergencyContact: data.emergencyContact || "",
+      medicalNotes: data.medicalNotes || "",
+      sportsPreference: data.sportsPreference || "",
+      performance: data.performance || "average",
+      injuryReports: data.injuryReports || "",
+      attendance: data.attendance || 0,
     };
-
-    // Firestore does not allow `undefined` values. We need to clean the object.
-    const cleanedStudentData = Object.fromEntries(
-      Object.entries(studentData).filter(([_, value]) => value !== undefined && value !== null && value !== '')
-    );
 
     try {
       // addStudent is non-blocking, so we don't await it here.
       // It handles its own errors internally.
-      addStudent(firestore, cleanedStudentData);
+      addStudent(firestore, studentData);
 
       toast({
         title: "Registration Submitted",
@@ -406,3 +410,5 @@ export default function RegistrationPage() {
     </div>
   );
 }
+
+    
