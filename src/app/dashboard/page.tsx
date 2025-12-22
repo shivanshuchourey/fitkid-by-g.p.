@@ -2,11 +2,10 @@
 
 "use client";
 
-import Link from "next/link";
-import React, { useMemo, useState } from "react";
+import Link from "link";
+import React from "react";
 import {
   Heart,
-  Plus,
   Flame,
 } from "lucide-react";
 
@@ -31,16 +30,18 @@ import {
   MusicIcon,
   ScreenTimeIcon,
   VideosIcon,
-  MomentsIcon,
   HealthAndFitnessIcon,
 } from "@/components/feature-icons";
 import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { useCollection, useUser, useFirestore, useMemoFirebase } from "@/firebase";
-import { collection, query, where, orderBy, limit } from "firebase/firestore";
 import type { Student } from "@/lib/types";
-import { formatDistanceToNow } from "date-fns";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 const features = [
   {
@@ -127,15 +128,14 @@ const features = [
     href: "/dashboard/music",
     color: "from-rose-400 to-rose-600",
   },
-];
-
-const sportsFeature = {
+  {
     title: "Sports",
     description: "Explore sports academies and activities.",
     Icon: SportsIcon,
     href: "/dashboard/sports",
     color: "from-indigo-400 to-indigo-600",
-};
+  },
+];
 
 const todaySchedule = [
     { time: "9:00 AM", subject: "Math - Algebra", status: "Finished" },
@@ -146,10 +146,10 @@ const todaySchedule = [
 ];
 
 export default function DashboardPage() {
-  const fitnessScore = 0;
-  const caloriesBurned = 0;
-  const fitnessProgress = 0;
-  const student = null;
+  const student: Student | null = null;
+  const fitnessScore = student?.fitnessScore ?? 0;
+  const caloriesBurned = student?.caloriesBurned ?? 0;
+  const fitnessProgress = (fitnessScore / 1000) * 100;
 
   return (
     <div className="flex flex-col gap-8">
@@ -230,34 +230,32 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Link href={sportsFeature.href} className="group">
-                <Card className="h-full hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-gradient-to-br from-accent to-purple-500 text-white">
-                    <CardContent className="p-6 flex flex-col items-center justify-center text-center h-full">
-                        <sportsFeature.Icon className="h-20 w-20" />
-                        <p className="mt-4 font-bold text-2xl">{sportsFeature.title}</p>
-                        <p className="text-sm text-indigo-100 mt-1 h-8">
-                        {sportsFeature.description}
-                        </p>
-                    </CardContent>
+       <Carousel
+        opts={{
+          align: "start",
+          loop: true,
+        }}
+        className="w-full"
+      >
+        <CarouselContent>
+          {features.map((feature, index) => (
+            <CarouselItem key={index} className="basis-1/2 md:basis-1/3 lg:basis-1/4">
+              <Link href={feature.href} className="group">
+                <Card className="h-full hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                  <CardContent className="p-3 flex flex-col items-center text-center justify-center h-full">
+                    <div className={`p-2.5 rounded-full bg-gradient-to-br ${feature.color}`}>
+                      <feature.Icon className="h-8 w-8 text-white" />
+                    </div>
+                    <p className="mt-2 font-semibold text-sm group-hover:text-primary transition-colors">{feature.title}</p>
+                  </CardContent>
                 </Card>
-            </Link>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                {features.slice(0, 6).map((feature) => (
-                <Link href={feature.href} key={feature.title} className="group">
-                    <Card className="h-full hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                    <CardContent className="p-3 flex flex-col items-center text-center justify-center h-full">
-                        <div className={`p-2.5 rounded-full bg-gradient-to-br ${feature.color}`}>
-                        <feature.Icon className="h-8 w-8 text-white" />
-                        </div>
-                        <p className="mt-2 font-semibold text-sm group-hover:text-primary transition-colors">{feature.title}</p>
-                    </CardContent>
-                    </Card>
-                </Link>
-                ))}
-            </div>
-        </div>
+              </Link>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious className="ml-12" />
+        <CarouselNext className="mr-12" />
+      </Carousel>
     </div>
   );
 }
