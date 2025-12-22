@@ -33,13 +33,7 @@ import type { Student } from "@/lib/types";
 // We can omit fields that are auto-generated or not set at registration
 const RegistrationSchema = StudentSchema.omit({ 
     id: true, 
-    comprehensiveFitnessScore: true, 
-    cardioEndurance: true,
-    muscularStrength: true,
-    muscleEndurance: true,
-    flexibility: true,
-    agilityBalance: true,
-    bodyComposition: true,
+    fitnessScore: true, 
     caloriesBurned: true, 
     classroomId: true, // Will be assigned by teacher
     parentId: true, // Will be assigned based on creator
@@ -79,7 +73,7 @@ export default function RegistrationPage() {
 
   const { isSubmitting } = form.formState;
 
-  const onSubmit: SubmitHandler<RegistrationFormValues> = (data) => {
+  const onSubmit: SubmitHandler<RegistrationFormValues> = async (data) => {
     if (!firestore || !auth?.currentUser) {
       toast({
         variant: "destructive",
@@ -93,31 +87,29 @@ export default function RegistrationPage() {
       ...data,
       parentId: auth.currentUser.uid,
       classroomId: "default-classroom", // Placeholder
-      height: data.height || 0,
-      weight: data.weight || 0,
-      // Optional fields
-      rollNo: data.rollNo || "",
-      schoolId: data.schoolId || "",
-      address: data.address || "",
-      emergencyContact: data.emergencyContact || "",
-      medicalNotes: data.medicalNotes || "",
-      sportsPreference: data.sportsPreference || "",
-      // Required gamification/fitness fields
-      comprehensiveFitnessScore: 0,
-      cardioEndurance: 0,
-      muscularStrength: 0,
-      muscleEndurance: 0,
-      flexibility: 0,
-      agilityBalance: 0,
-      bodyComposition: 0,
+      fitnessScore: 0,
       caloriesBurned: 0,
+      height: data.height || undefined,
+      weight: data.weight || undefined,
+      // Optional fields
+      rollNo: data.rollNo || undefined,
+      schoolId: data.schoolId || undefined,
+      address: data.address || undefined,
+      emergencyContact: data.emergencyContact || undefined,
+      medicalNotes: data.medicalNotes || undefined,
+      sportsPreference: data.sportsPreference || undefined,
       performance: "average",
       injuryReports: "",
       attendance: 0,
       avatar: `https://api.dicebear.com/8.x/adventurer/svg?seed=${data.fullName}`,
     };
 
-    addStudent(firestore, studentData);
+    // Remove undefined fields before sending to Firestore
+    const cleanedStudentData = Object.fromEntries(
+        Object.entries(studentData).filter(([_, v]) => v !== undefined)
+    );
+
+    await addStudent(firestore, cleanedStudentData as Omit<Student, 'id'>);
 
     toast({
       title: "Registration Submitted",
@@ -218,7 +210,7 @@ export default function RegistrationPage() {
                     <FormItem>
                         <FormLabel>रोल नंबर (Roll no.)</FormLabel>
                         <FormControl>
-                            <Input placeholder="e.g. 21" {...field} value={field.value ?? ''}/>
+                            <Input placeholder="e.g. 21" {...field} />
                         </FormControl>
                         <FormMessage />
                     </FormItem>
@@ -232,7 +224,7 @@ export default function RegistrationPage() {
                   <FormItem>
                     <FormLabel>School ID / Registration no.</FormLabel>
                     <FormControl>
-                      <Input placeholder="Enter school registration number" {...field} value={field.value ?? ''}/>
+                      <Input placeholder="Enter school registration number" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -296,7 +288,7 @@ export default function RegistrationPage() {
                   <FormItem>
                     <FormLabel>घर का पता (Home Address)</FormLabel>
                     <FormControl>
-                      <Textarea placeholder="Enter home address (optional, for emergencies)" {...field} value={field.value ?? ''} />
+                      <Textarea placeholder="Enter home address (optional, for emergencies)" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -309,7 +301,7 @@ export default function RegistrationPage() {
                   <FormItem>
                     <FormLabel>Emergency Contact</FormLabel>
                     <FormControl>
-                      <Input type="tel" placeholder="Enter another emergency number" {...field} value={field.value ?? ''}/>
+                      <Input type="tel" placeholder="Enter another emergency number" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -334,7 +326,7 @@ export default function RegistrationPage() {
                     <FormItem>
                         <FormLabel>Height (cm)</FormLabel>
                         <FormControl>
-                            <Input type="number" placeholder="e.g. 140" {...field} onChange={e => field.onChange(e.target.valueAsNumber || 0)} value={field.value ?? ''} />
+                            <Input type="number" placeholder="e.g. 140" {...field} onChange={e => field.onChange(e.target.valueAsNumber)} />
                         </FormControl>
                         <FormMessage />
                     </FormItem>
@@ -347,7 +339,7 @@ export default function RegistrationPage() {
                     <FormItem>
                         <FormLabel>Weight (kg)</FormLabel>
                         <FormControl>
-                            <Input type="number" placeholder="e.g. 35" {...field} onChange={e => field.onChange(e.target.valueAsNumber || 0)} value={field.value ?? ''} />
+                            <Input type="number" placeholder="e.g. 35" {...field} onChange={e => field.onChange(e.target.valueAsNumber)} />
                         </FormControl>
                         <FormMessage />
                     </FormItem>
@@ -361,7 +353,7 @@ export default function RegistrationPage() {
                   <FormItem>
                     <FormLabel>Medical notes / Allergies / Special Conditions</FormLabel>
                     <FormControl>
-                      <Textarea placeholder="e.g. Asthma, heart issue, injury history" {...field} value={field.value ?? ''}/>
+                      <Textarea placeholder="e.g. Asthma, heart issue, injury history" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -374,7 +366,7 @@ export default function RegistrationPage() {
                   <FormItem>
                     <FormLabel>Sports Preference / Skills</FormLabel>
                     <FormControl>
-                      <Input placeholder="Which sport does the child want to learn?" {...field} value={field.value ?? ''}/>
+                      <Input placeholder="Which sport does the child want to learn?" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -383,7 +375,7 @@ export default function RegistrationPage() {
             </CardContent>
           </Card>
           
-          <Button type="submit" size="lg" className="w-full" disabled={isSubmitting || !auth}>
+          <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
              {isSubmitting ? (
                 <>
                     <Loader2 className="mr-2 h-5 w-5 animate-spin" />
@@ -401,5 +393,3 @@ export default function RegistrationPage() {
     </div>
   );
 }
-
-    

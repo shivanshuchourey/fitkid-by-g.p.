@@ -18,13 +18,7 @@ export const StudentSchema = z.object({
   weight: z.number().positive().optional(),
   medicalNotes: z.string().optional(),
   sportsPreference: z.string().optional(),
-  comprehensiveFitnessScore: z.number().optional(),
-  cardioEndurance: z.number().optional(),
-  muscularStrength: z.number().optional(),
-  muscleEndurance: z.number().optional(),
-  flexibility: z.number().optional(),
-  agilityBalance: z.number().optional(),
-  bodyComposition: z.number().optional(),
+  fitnessScore: z.number().optional(),
   caloriesBurned: z.number().optional(),
   attendance: z.number().optional(),
   performance: z.enum(["excellent", "good", "average", "needs-improvement"]).optional(),
@@ -43,7 +37,7 @@ export const StorySchema = z.object({
   parentId: z.string(),
   title: z.string(),
   imageUrl: z.string(),
-aiHint: z.string().optional(),
+  aiHint: z.string().optional(),
   timestamp: z.string(), // Using ISO string for timestamps
 });
 

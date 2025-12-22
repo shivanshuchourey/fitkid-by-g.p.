@@ -116,14 +116,7 @@ export const FirebaseProvider: React.FC<FirebaseProviderProps> = ({
  * Hook to access core Firebase services and user authentication state.
  * Throws error if core services are not available or used outside provider.
  */
-export const useFirebase = (): FirebaseServicesAndUser | {
-    firebaseApp: null;
-    firestore: null;
-    auth: null;
-    user: null;
-    isUserLoading: boolean;
-    userError: Error | null;
-} => {
+export const useFirebase = (): FirebaseServicesAndUser => {
   const context = useContext(FirebaseContext);
 
   if (context === undefined) {
@@ -131,16 +124,10 @@ export const useFirebase = (): FirebaseServicesAndUser | {
   }
 
   if (!context.areServicesAvailable) {
-    return {
-        firebaseApp: null,
-        firestore: null,
-        auth: null,
-        user: null,
-        isUserLoading: true,
-        userError: null
-    };
+    throw new Error(
+      'Firebase services not available. Ensure FirebaseProvider is correctly configured with app, firestore, and auth instances.'
+    );
   }
-
 
   return {
     firebaseApp: context.firebaseApp as FirebaseApp,
@@ -153,19 +140,19 @@ export const useFirebase = (): FirebaseServicesAndUser | {
 };
 
 /** Hook to access Firebase Auth instance. */
-export const useAuth = (): Auth | null => {
+export const useAuth = (): Auth => {
   const { auth } = useFirebase();
   return auth;
 };
 
 /** Hook to access Firestore instance. */
-export const useFirestore = (): Firestore | null => {
+export const useFirestore = (): Firestore => {
   const { firestore } = useFirebase();
   return firestore;
 };
 
 /** Hook to access Firebase App instance. */
-export const useFirebaseApp = (): FirebaseApp | null => {
+export const useFirebaseApp = (): FirebaseApp => {
   const { firebaseApp } = useFirebase();
   return firebaseApp;
 };
@@ -190,5 +177,3 @@ export const useUser = (): UserHookResult => { // Renamed from useAuthUser
   const { user, isUserLoading, userError } = useFirebase(); // Leverages the main hook
   return { user, isUserLoading, userError };
 };
-
-    
