@@ -56,6 +56,14 @@ export const HealthFitnessIcon = (props: SVGProps<SVGSVGElement>) => (
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0016.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 002 8.5c0 2.3 1.5 4.05 3 5.5l7 7z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M3.22 12H9.5l.7-1 2.1 4.2 1.6-3 1.6 3h5.22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 
+export const FitnessScoreIcon = (props: SVGProps<SVGSVGElement>) => (
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+        <path d="M12 2a10 10 0 100 20 10 10 0 000-20z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M12 12l4-4M12 12l-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+);
+
+
 export const ArtsIcon = (props: SVGProps<SVGSVGElement>) => (
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}><path d="M17.5 2.5a2.5 2.5 0 010 5 .5.5 0 00-1 0 .5.5 0 01-1 0 .5.5 0 00-1-1 .5.5 0 010-1 .5.5 0 000-1 .5.5 0 011-1 .5.5 0 001 0 .5.5 0 011 0zM12 2.5a2.5 2.5 0 010 5 .5.5 0 00-1 0 .5.5 0 01-1 0 .5.5 0 00-1-1 .5.5 0 010-1 .5.5 0 000-1 .5.5 0 011-1 .5.5 0 001 0 .5.5 0 011 0zM6.5 2.5a2.5 2.5 0 010 5 .5.5 0 00-1 0 .5.5 0 01-1 0 .5.5 0 00-1-1 .5.5 0 010-1 .5.5 0 000-1 .5.5 0 011-1 .5.5 0 001 0 .5.5 0 011 0zM12 11.5v10M6.5 11.5v10M17.5 11.5v10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );

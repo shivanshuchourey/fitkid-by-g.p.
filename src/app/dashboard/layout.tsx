@@ -27,6 +27,7 @@ import {
   BillingIcon,
   AboutIcon,
   PoseCorrectorIcon,
+  FitnessScoreIcon,
 } from "@/components/premium-icons";
 
 import {
@@ -62,6 +63,7 @@ const navItems = [
   { href: "/dashboard/games", icon: GamesIcon, label: "Games" },
   { href: "/dashboard/sports", icon: SportsIcon, label: "Sports" },
   { href: "/dashboard/health-fitness", icon: HealthFitnessIcon, label: "Health & Fitness" },
+  { href: "/dashboard/fitness-score", icon: FitnessScoreIcon, label: "Fitness Score"},
   { href: "/dashboard/pose-corrector", icon: PoseCorrectorIcon, label: "AI Pose Corrector" },
   { href: "/dashboard/arts", icon: ArtsIcon, label: "Arts" },
   { href: "/dashboard/music", icon: MusicIcon, label: "Music" },
