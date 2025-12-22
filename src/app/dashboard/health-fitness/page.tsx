@@ -18,9 +18,6 @@ import {
   ChartConfig,
 } from "@/components/ui/chart";
 import { Bar, BarChart, XAxis, YAxis, CartesianGrid } from "recharts";
-import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
-import { collection, query, where, limit } from "firebase/firestore";
-import type { Student } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
 import Link from 'next/link';
 
@@ -48,15 +45,9 @@ const fitnessComponents = [
 ];
 
 export default function HealthFitnessPage() {
-  const { user } = useUser();
-  const firestore = useFirestore();
-
-  const studentQuery = useMemoFirebase(
-    () => user ? query(collection(firestore, 'students'), where('parentId', '==', user.uid), limit(1)) : null,
-    [user, firestore]
-  );
-  const { data: students, isLoading: isLoadingStudent } = useCollection<Student>(studentQuery);
-  const student = students?.[0];
+  
+  const student = null;
+  const isLoadingStudent = false;
 
   const fitnessScore = student?.fitnessScore ?? 0;
   const caloriesBurned = student?.caloriesBurned ?? 0;

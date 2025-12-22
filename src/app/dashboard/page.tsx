@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import Link from "next/link";
@@ -145,19 +146,10 @@ const todaySchedule = [
 ];
 
 export default function DashboardPage() {
-  const { user } = useUser();
-  const firestore = useFirestore();
-
-  const studentQuery = useMemoFirebase(
-    () => user ? query(collection(firestore, 'students'), where('parentId', '==', user.uid), limit(1)) : null,
-    [user, firestore]
-  );
-  const { data: students, isLoading: isLoadingStudent } = useCollection<Student>(studentQuery);
-  const student = students?.[0];
-
-  const fitnessScore = student?.fitnessScore || 0;
-  const caloriesBurned = student?.caloriesBurned || 0;
-  const fitnessProgress = (fitnessScore / 1000) * 100;
+  const fitnessScore = 0;
+  const caloriesBurned = 0;
+  const fitnessProgress = 0;
+  const student = null;
 
   return (
     <div className="flex flex-col gap-8">
