@@ -1,6 +1,16 @@
 
 import { z } from "zod";
 
+export const UserSchema = z.object({
+  id: z.string(),
+  firstName: z.string(),
+  lastName: z.string(),
+  email: z.string().email(),
+  roles: z.array(z.enum(["parent", "admin", "student"])),
+});
+
+export type User = z.infer<typeof UserSchema>;
+
 export const StudentSchema = z.object({
   id: z.string(),
   fullName: z.string().min(1, "Full name is required"),

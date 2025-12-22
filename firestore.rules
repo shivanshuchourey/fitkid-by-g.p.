@@ -18,14 +18,19 @@ service cloud.firestore {
     function isParent(parentId) {
        return isSignedIn() && request.auth.uid == parentId;
     }
+    
+    function hasRole(role) {
+      return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.roles.hasAny([role]);
+    }
 
     // ------------------------------------------------------------------------
     // User Profiles
     // ------------------------------------------------------------------------
     match /users/{userId} {
-      allow get, update, delete: if isOwner(userId);
+      allow get: if isOwner(userId) || hasRole('admin');
+      allow update, delete: if isOwner(userId);
       allow create: if isOwner(userId) && request.resource.data.id == userId;
-      allow list: if false;
+      allow list: if hasRole('admin');
     }
 
     // ------------------------------------------------------------------------

@@ -23,13 +23,22 @@
           "type": "string",
           "description": "The email address of the user.",
           "format": "email"
+        },
+        "roles": {
+          "type": "array",
+          "description": "An array of roles for the user (e.g., 'parent', 'admin', 'student').",
+          "items": {
+            "type": "string",
+            "enum": ["parent", "admin", "student"]
+          }
         }
       },
       "required": [
         "id",
         "firstName",
         "lastName",
-        "email"
+        "email",
+        "roles"
       ]
     },
     "Classroom": {
