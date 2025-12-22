@@ -27,6 +27,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { PoseCorrectorIcon } from "@/components/premium-icons";
 
 
 const allSports = [
@@ -148,7 +149,7 @@ const academies = [
     specialty: "Traditional and modern wrestling techniques.",
     image: "https://picsum.photos/seed/wrestling/600/400",
     aiHint: "wrestling mat",
-    sport: "Wrestling",
+    sport: "Wrestling"
   },
   {
     name: "Zen Yoga Studio",
@@ -367,14 +368,16 @@ export default function SportsPage() {
             <Card className="border-primary/50 border-2">
                  <CardHeader className="text-center">
                     <div className="w-fit mx-auto bg-primary/10 p-3 rounded-full mb-2">
-                        <Target className="h-8 w-8 text-primary"/>
+                        <PoseCorrectorIcon className="h-8 w-8 text-primary"/>
                     </div>
-                    <CardTitle>AI Pose Detection</CardTitle>
+                    <CardTitle>AI Pose Corrector</CardTitle>
                     <CardDescription>Get real-time feedback on your form and posture. Correct your batting stance, yoga poses, and more!</CardDescription>
                  </CardHeader>
                  <CardFooter>
-                    <Button variant="outline" className="w-full" disabled>
-                        Coming Soon
+                    <Button asChild className="w-full">
+                       <Link href="/dashboard/pose-corrector">
+                         <Zap className="mr-2 h-4 w-4" /> Try It Now
+                       </Link>
                     </Button>
                  </CardFooter>
             </Card>

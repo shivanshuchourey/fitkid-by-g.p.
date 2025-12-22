@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import Link from "next/link";
@@ -35,13 +34,6 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Student } from "@/lib/types";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
 
 const features = [
   {
@@ -114,6 +106,13 @@ const features = [
     href: "/dashboard/games",
     color: "from-teal-400 to-teal-600",
   },
+   {
+    title: "Sports",
+    description: "Explore sports academies and activities.",
+    Icon: SportsIcon,
+    href: "/dashboard/sports",
+    color: "from-indigo-400 to-indigo-600",
+  },
   {
     title: "Arts",
     description: "Discover creative arts and craft classes.",
@@ -129,12 +128,12 @@ const features = [
     color: "from-rose-400 to-rose-600",
   },
   {
-    title: "Sports",
-    description: "Explore sports academies and activities.",
-    Icon: SportsIcon,
-    href: "/dashboard/sports",
-    color: "from-indigo-400 to-indigo-600",
-  },
+    title: "AI Pose Corrector",
+    description: "Get real-time feedback on exercise form.",
+    Icon: SportsIcon, // Replace with PoseCorrectorIcon if you have it
+    href: "/dashboard/pose-corrector",
+    color: "from-sky-400 to-sky-600",
+  }
 ];
 
 const todaySchedule = [
@@ -230,32 +229,23 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-       <Carousel
-        opts={{
-          align: "start",
-          loop: true,
-        }}
-        className="w-full"
-      >
-        <CarouselContent>
+       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {features.map((feature, index) => (
-            <CarouselItem key={index} className="basis-1/2 md:basis-1/3 lg:basis-1/4">
-              <Link href={feature.href} className="group">
+              <Link href={feature.href} className="group" key={index}>
                 <Card className="h-full hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                  <CardContent className="p-3 flex flex-col items-center text-center justify-center h-full">
-                    <div className={`p-2.5 rounded-full bg-gradient-to-br ${feature.color}`}>
-                      <feature.Icon className="h-8 w-8 text-white" />
+                  <CardContent className="p-4 flex flex-col items-center text-center justify-center h-full">
+                    <div className={`p-3 rounded-full bg-gradient-to-br ${feature.color}`}>
+                      <feature.Icon className="h-10 w-10 text-white" />
                     </div>
-                    <p className="mt-2 font-semibold text-sm group-hover:text-primary transition-colors">{feature.title}</p>
+                    <p className="mt-3 font-semibold text-base group-hover:text-primary transition-colors">{feature.title}</p>
+                     <p className="text-xs text-muted-foreground mt-1 h-8">
+                      {feature.description}
+                    </p>
                   </CardContent>
                 </Card>
               </Link>
-            </CarouselItem>
           ))}
-        </CarouselContent>
-        <CarouselPrevious className="ml-12" />
-        <CarouselNext className="mr-12" />
-      </Carousel>
+      </div>
     </div>
   );
 }
