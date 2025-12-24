@@ -16,11 +16,12 @@ const STORIES_COLLECTION = 'stories';
 
 /**
  * Adds a new story document to a subcollection within a student's document.
+ * This is a non-blocking operation.
  * @param firestore - The Firestore instance.
  * @param studentId - The ID of the student.
  * @param storyData - The data for the new story.
  */
-export async function addStory(firestore: Firestore, studentId: string, storyData: Omit<Story, 'id' | 'timestamp'>) {
+export function addStory(firestore: Firestore, studentId: string, storyData: Omit<Story, 'id' | 'timestamp'>) {
     const storiesCollectionRef = collection(firestore, `students/${studentId}/${STORIES_COLLECTION}`);
     
     const newStory = {
@@ -29,7 +30,7 @@ export async function addStory(firestore: Firestore, studentId: string, storyDat
         timestamp: new Date().toISOString(), 
     };
 
-    return addDoc(storiesCollectionRef, newStory)
+    addDoc(storiesCollectionRef, newStory)
         .catch(error => {
             const permissionError = new FirestorePermissionError({
                 path: storiesCollectionRef.path,
@@ -37,6 +38,7 @@ export async function addStory(firestore: Firestore, studentId: string, storyDat
                 requestResourceData: newStory,
             });
             errorEmitter.emit('permission-error', permissionError);
+            // Re-throw to allow for local error handling if needed
             throw permissionError;
         });
 }

@@ -34,25 +34,26 @@ service cloud.firestore {
     }
 
     // ------------------------------------------------------------------------
-    // Student Profiles
+    // Student & Story Data
     // ------------------------------------------------------------------------
-    
-    // Rule for individual document access (get, update, delete)
     match /students/{studentId} {
        // A parent can read, update, or delete their own child's profile directly by its ID.
        allow get, update, delete: if isSignedIn() && isParent(resource.data.parentId);
        
        // A parent can create a student profile for their child.
        allow create: if isSignedIn() && isParent(request.resource.data.parentId);
+
+       // Rule for listing students
+       allow list: if isSignedIn() && request.query.where[0][0] == "parentId" && request.query.where[0][1] == "==" && request.query.where[0][2] == request.auth.uid;
+       
+       // Nested rule for stories
+       match /stories/{storyId} {
+         // The parent of the student can create, read, update, and delete stories for their child.
+         // We check ownership by looking "up" to the student document.
+         allow read, write: if isSignedIn() && isParent(get(/databases/$(database)/documents/students/$(studentId)).data.parentId);
+       }
     }
     
-    // Rule for collection-level queries (list)
-    // This is a separate rule block from the one above.
-    match /students/{student} {
-       // A user can list students ONLY when they are querying for their own children.
-       // The `where` clause in the query must filter by `parentId` matching the user's UID.
-       allow list: if isSignedIn() && request.query.where[0][0] == "parentId" && request.query.where[0][1] == "==" && request.query.where[0][2] == request.auth.uid;
-    }
 
     // ------------------------------------------------------------------------
     // Parent-Teacher Chats

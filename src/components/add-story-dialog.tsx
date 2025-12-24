@@ -101,7 +101,7 @@ export function AddStoryDialog({ isOpen, setIsOpen, studentId, parentId }: AddSt
 
     try {
       const storiesCollectionRef = collection(firestore, `students/${studentId}/stories`);
-      await addDoc(storiesCollectionRef, storyData)
+      addDoc(storiesCollectionRef, storyData)
       .catch(error => {
         const permissionError = new FirestorePermissionError({
             path: storiesCollectionRef.path,
