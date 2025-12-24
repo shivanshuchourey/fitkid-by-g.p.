@@ -270,16 +270,10 @@ export const MomentsIcon = (props: SVGProps<SVGSVGElement>) => (
     strokeLinejoin="round"
     {...props}
   >
-    <path d="M12 4V2" />
-    <path d="M12 22v-2" />
-    <path d="M4 12H2" />
-    <path d="M22 12h-2" />
-    <path d="m19 7-1.4-1.4" />
-    <path d="m6.4 17.6 1.4 1.4" />
-    <path d="M19 17.6 17.6 19" />
-    <path d="m6.4 6.4 1.4-1.4" />
-    <path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z" />
-    <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+    <rect width="18" height="18" x="3" y="3" rx="2" />
+    <path d="M8 12h8" />
+    <path d="M12 8v8" />
+    <circle cx="12" cy="12" r="10" />
   </svg>
 );
 

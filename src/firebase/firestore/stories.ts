@@ -1,4 +1,3 @@
-
 'use client';
 
 import { 
@@ -15,20 +14,20 @@ import type { Story } from '@/lib/types';
 const STORIES_COLLECTION = 'stories';
 
 /**
- * Adds a new story document to the 'stories' collection.
+ * Adds a new story document to a subcollection within a student's document.
  * @param firestore - The Firestore instance.
- * @param storyData - The data for the new story, minus the ID and timestamp.
+ * @param studentId - The ID of the student.
+ * @param storyData - The data for the new story.
  */
-export async function addStory(firestore: Firestore, storyData: Omit<Story, 'id' | 'timestamp'>) {
-    const storiesCollectionRef = collection(firestore, STORIES_COLLECTION);
+export async function addStory(firestore: Firestore, studentId: string, storyData: Omit<Story, 'id' | 'timestamp'>) {
+    const storiesCollectionRef = collection(firestore, `students/${studentId}/${STORIES_COLLECTION}`);
     
     const newStory = {
         ...storyData,
         id: uuidv4(),
-        timestamp: new Date().toISOString(), // Use client-side timestamp for immediate UI update
+        timestamp: new Date().toISOString(), 
     };
 
-    // Use setDoc with an explicit ID for better predictability
     return addDoc(storiesCollectionRef, newStory)
         .catch(error => {
             const permissionError = new FirestorePermissionError({

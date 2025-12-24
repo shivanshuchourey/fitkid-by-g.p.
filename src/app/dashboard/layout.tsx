@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import Link from "next/link";
@@ -21,7 +20,7 @@ import {
   ContentFilterIcon,
   GamesIcon,
   SportsIcon,
-  HealthFitnessIcon,
+  MomentsIcon,
   ArtsIcon,
   MusicIcon,
   BillingIcon,
@@ -61,7 +60,7 @@ const navItems = [
   { href: "/dashboard/content-filter", icon: ContentFilterIcon, label: "Content Filter" },
   { href: "/dashboard/games", icon: GamesIcon, label: "Games" },
   { href: "/dashboard/sports", icon: SportsIcon, label: "Sports" },
-  { href: "/dashboard/health-fitness", icon: HealthFitnessIcon, label: "Health & Fitness" },
+  { href: "/dashboard/health-fitness", icon: MomentsIcon, label: "Moments" },
   { href: "/dashboard/fitness-score", icon: FitnessScoreIcon, label: "Fitness Score"},
   { href: "/dashboard/pose-corrector", icon: PoseCorrectorIcon, label: "AI Pose Corrector" },
   { href: "/dashboard/arts", icon: ArtsIcon, label: "Arts" },

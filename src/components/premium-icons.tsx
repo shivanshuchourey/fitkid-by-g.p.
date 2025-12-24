@@ -41,7 +41,7 @@ export const ScreenTimeIcon = (props: SVGProps<SVGSVGElement>) => (
 );
 
 export const ContentFilterIcon = (props: SVGProps<SVGSVGElement>) => (
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}><path d="M22 3l-10 9.46V21l-4-2v-6.54L2 3h20z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+    <svg viewBox="0 _0_24_24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}><path d="M22 3l-10 9.46V21l-4-2v-6.54L2 3h20z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 
 export const GamesIcon = (props: SVGProps<SVGSVGElement>) => (
@@ -52,9 +52,32 @@ export const SportsIcon = (props: SVGProps<SVGSVGElement>) => (
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}><path d="M6 3l12 4-12 4-1.5-4L6 3zm12 4l-1.5 4L20 7l-2-4zm-12 4L2.5 7 2 3l1.5 4zm0 0l-1.5 4L2 11l2.5-4zM18 7l2 4-2.5 4-1.5-4zM6 11l1.5-4L6 3 4.5 7zm0 0l6 2 6-2m-12 0l6 2 6-2m-6 2v8m-6-6l6 2 6-2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 
-export const HealthFitnessIcon = (props: SVGProps<SVGSVGElement>) => (
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0016.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 002 8.5c0 2.3 1.5 4.05 3 5.5l7 7z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M3.22 12H9.5l.7-1 2.1 4.2 1.6-3 1.6 3h5.22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+export const MomentsIcon = (props: SVGProps<SVGSVGElement>) => (
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        {...props}
+    >
+        <path d="M12 4V2" />
+        <path d="M12 22v-2" />
+        <path d="M4 12H2" />
+        <path d="M22 12h-2" />
+        <path d="m19 7-1.4-1.4" />
+        <path d="m6.4 17.6 1.4 1.4" />
+        <path d="M19 17.6 17.6 19" />
+        <path d="m6.4 6.4 1.4-1.4" />
+        <path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z" />
+        <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+    </svg>
 );
+
 
 export const FitnessScoreIcon = (props: SVGProps<SVGSVGElement>) => (
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
