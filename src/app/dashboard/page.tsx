@@ -165,7 +165,7 @@ export default function DashboardPage() {
         <Link href="/dashboard/health-fitness">
           <Card className="bg-gradient-to-br from-pink-400 to-rose-500 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2"><HealthAndFitnessIcon className="h-8 w-8" /> Health & Fitness Zone</CardTitle>
+              <CardTitle className="flex items-center gap-2"><HealthAndFitnessIcon className="h-8 w-8" /> Health Score</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
                 <div className="flex flex-col items-center">
