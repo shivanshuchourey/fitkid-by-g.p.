@@ -82,4 +82,3 @@ export async function deleteStudent(firestore: Firestore, studentId: string) {
             throw permissionError;
         });
 }
-

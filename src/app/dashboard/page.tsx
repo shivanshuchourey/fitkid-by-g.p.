@@ -1,9 +1,9 @@
+
 "use client";
 
 import Link from "next/link";
 import React from "react";
 import {
-  Heart,
   Flame,
 } from "lucide-react";
 
@@ -33,6 +33,10 @@ import {
 import { PoseCorrectorIcon } from "@/components/premium-icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useUser, useFirestore, useMemoFirebase } from "@/firebase";
+import { collection, query, where, limit } from "firebase/firestore";
+import type { Student } from "@/lib/types";
+import { useCollection } from "@/firebase/firestore/use-collection";
 
 const features = [
   {
@@ -144,8 +148,23 @@ const todaySchedule = [
 ];
 
 export default function DashboardPage() {
-  const fitnessScore = 0;
-  const caloriesBurned = 0;
+  const { user } = useUser();
+  const firestore = useFirestore();
+
+  const studentQuery = useMemoFirebase(() => {
+    if (!user) return null;
+    return query(
+      collection(firestore, "students"),
+      where("parentId", "==", user.uid),
+      limit(1)
+    );
+  }, [user, firestore]);
+
+  const { data: students } = useCollection<Student>(studentQuery);
+  const student = students?.[0];
+
+  const fitnessScore = student?.fitnessScore ?? 0;
+  const caloriesBurned = student?.caloriesBurned ?? 0;
   const fitnessProgress = (fitnessScore / 1000) * 100;
 
   return (
