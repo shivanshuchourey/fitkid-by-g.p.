@@ -25,7 +25,6 @@ import {
   ArtsIcon,
   MusicIcon,
   BillingIcon,
-  AboutIcon,
   PoseCorrectorIcon,
   FitnessScoreIcon,
 } from "@/components/premium-icons";
@@ -71,7 +70,6 @@ const navItems = [
 
 const secondaryNavItems = [
   { href: "/dashboard/billing", icon: BillingIcon, label: "Billing" },
-  { href: "/dashboard/about", icon: AboutIcon, label: "About Us" },
 ];
 
 export default function DashboardLayout({
