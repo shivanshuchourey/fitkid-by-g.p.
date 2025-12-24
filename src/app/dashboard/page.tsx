@@ -31,9 +31,12 @@ import {
   VideosIcon,
   HealthAndFitnessIcon,
 } from "@/components/feature-icons";
+import { PoseCorrectorIcon } from "@/components/premium-icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Student } from "@/lib/types";
+import { useCollection, useUser, useFirestore, useMemoFirebase } from "@/firebase";
+import { collection, query, where, limit } from "firebase/firestore";
 
 const features = [
   {
@@ -130,7 +133,7 @@ const features = [
   {
     title: "AI Pose Corrector",
     description: "Get real-time feedback on exercise form.",
-    Icon: SportsIcon, // Replace with PoseCorrectorIcon if you have it
+    Icon: PoseCorrectorIcon, 
     href: "/dashboard/pose-corrector",
     color: "from-sky-400 to-sky-600",
   }
@@ -145,7 +148,16 @@ const todaySchedule = [
 ];
 
 export default function DashboardPage() {
-  const student: Student | null = null;
+  const { user } = useUser();
+  const firestore = useFirestore();
+
+  const studentQuery = useMemoFirebase(
+    () => user ? query(collection(firestore, 'students'), where('parentId', '==', user.uid), limit(1)) : null,
+    [user, firestore]
+  );
+  const { data: students } = useCollection<Student>(studentQuery);
+  const student = students?.[0];
+
   const fitnessScore = student?.fitnessScore ?? 0;
   const caloriesBurned = student?.caloriesBurned ?? 0;
   const fitnessProgress = (fitnessScore / 1000) * 100;
