@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useMemo } from "react";
@@ -43,14 +44,12 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import {
-  RadarChart,
-  PolarGrid,
-  PolarAngleAxis,
-  PolarRadiusAxis,
-  Radar,
-  ResponsiveContainer,
-} from "recharts";
+import RadarChart from "recharts/lib/chart/RadarChart";
+import PolarGrid from "recharts/lib/polar/PolarGrid";
+import PolarAngleAxis from "recharts/lib/polar/PolarAngleAxis";
+import PolarRadiusAxis from "recharts/lib/polar/PolarRadiusAxis";
+import Radar from "recharts/lib/polar/Radar";
+import ResponsiveContainer from "recharts/lib/component/ResponsiveContainer";
 import { JUNIOR_NORMS, SENIOR_NORMS, calculateScore, TestName } from "@/lib/fitness-norms";
 
 const mockStudents = [
