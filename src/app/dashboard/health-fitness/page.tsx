@@ -23,6 +23,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import Link from "next/link";
 import { MomentsIcon } from "@/components/feature-icons";
+import { getStudentByParentIdQuery } from "@/firebase/firestore/students";
 
 export default function MomentsPage() {
   const { user } = useUser();
@@ -30,9 +31,10 @@ export default function MomentsPage() {
   const [isAddDialogOpen, setAddDialogOpen] = useState(false);
 
   const studentQuery = useMemoFirebase(
-    () => (user ? query(collection(firestore, "students"), where("parentId", "==", user.uid), limit(1)) : null),
+    () => (user && firestore ? getStudentByParentIdQuery(firestore, user.uid) : null),
     [user, firestore]
   );
+  
   const { data: students, isLoading: isLoadingStudent } = useCollection<Student>(studentQuery);
   const student = useMemo(() => students?.[0], [students]);
 

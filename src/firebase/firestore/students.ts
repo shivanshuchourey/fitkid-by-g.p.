@@ -7,6 +7,10 @@ import {
     updateDoc,
     deleteDoc,
     doc,
+    query,
+    where,
+    limit,
+    getDocs,
     Firestore,
     serverTimestamp
 } from 'firebase/firestore';
@@ -15,6 +19,37 @@ import { FirestorePermissionError } from '@/firebase/errors';
 import type { Student } from '@/lib/types';
 
 const STUDENTS_COLLECTION = 'students';
+
+/**
+ * Returns a Firestore query to get a student by their parent's UID.
+ * This is the secure way to fetch a student for the logged-in parent.
+ * @param firestore - The Firestore instance.
+ * @param parentId - The UID of the parent user.
+ * @returns A Firestore query object.
+ */
+export function getStudentByParentIdQuery(firestore: Firestore, parentId: string) {
+    return query(collection(firestore, STUDENTS_COLLECTION), where("parentId", "==", parentId), limit(1));
+}
+
+
+/**
+ * Returns a Firestore document reference for a student based on the parent's UID.
+ * Note: This requires a client-side lookup first. For real-time listeners,
+ * it's often better to use `getStudentByParentIdQuery` with `useCollection`
+ * and then get the student's ID from the result.
+ * @param firestore - The Firestore instance.
+ * @param parentId - The UID of the parent user.
+ * @returns A Promise that resolves to a DocumentReference or null if not found.
+ */
+export async function getStudentDocRefByParentId(firestore: Firestore, parentId: string) {
+    const q = getStudentByParentIdQuery(firestore, parentId);
+    const snapshot = await getDocs(q);
+    if (snapshot.empty) {
+        return null;
+    }
+    return snapshot.docs[0].ref;
+}
+
 
 /**
  * Adds a new student document to the 'students' collection.

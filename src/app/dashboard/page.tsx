@@ -34,9 +34,12 @@ import { PoseCorrectorIcon } from "@/components/premium-icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useUser, useFirestore, useMemoFirebase } from "@/firebase";
-import { collection, query, where, limit } from "firebase/firestore";
+import { collection, query, where, limit, getDocs, doc } from "firebase/firestore";
 import type { Student } from "@/lib/types";
-import { useCollection } from "@/firebase/firestore/use-collection";
+import { useDoc } from "@/firebase/firestore/use-doc";
+import { getStudentDocRefByParentId } from "@/firebase/firestore/students";
+import { Skeleton } from "@/components/ui/skeleton";
+
 
 const features = [
   {
@@ -151,17 +154,25 @@ export default function DashboardPage() {
   const { user } = useUser();
   const firestore = useFirestore();
 
-  const studentQuery = useMemoFirebase(() => {
-    if (!user) return null;
-    return query(
-      collection(firestore, "students"),
-      where("parentId", "==", user.uid),
-      limit(1)
-    );
+  const [studentId, setStudentId] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    if (user && firestore) {
+      const q = query(collection(firestore, "students"), where("parentId", "==", user.uid), limit(1));
+      getDocs(q).then((snapshot) => {
+        if (!snapshot.empty) {
+          setStudentId(snapshot.docs[0].id);
+        }
+      });
+    }
   }, [user, firestore]);
 
-  const { data: students } = useCollection<Student>(studentQuery);
-  const student = students?.[0];
+  const studentDocRef = useMemoFirebase(() => {
+    if (!firestore || !studentId) return null;
+    return doc(firestore, 'students', studentId);
+  }, [firestore, studentId]);
+
+  const { data: student, isLoading: isLoadingStudent } = useDoc<Student>(studentDocRef);
 
   const fitnessScore = student?.fitnessScore ?? 0;
   const caloriesBurned = student?.caloriesBurned ?? 0;
@@ -179,6 +190,9 @@ export default function DashboardPage() {
       </div>
 
       <div className="space-y-6">
+        {isLoadingStudent ? (
+          <Skeleton className="h-48 w-full" />
+        ) : (
         <Link href="/dashboard/health-fitness">
           <Card className="bg-gradient-to-br from-pink-400 to-rose-500 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
             <CardHeader>
@@ -221,6 +235,7 @@ export default function DashboardPage() {
             </CardContent>
           </Card>
         </Link>
+        )}
          <Card>
           <CardHeader className="text-center">
             <CardTitle>Today's Schedule</CardTitle>
