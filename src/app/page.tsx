@@ -36,6 +36,8 @@ async function ensureUserExists(auth: Auth, email: string, password: string) {
       // we need to create it for this demo.
       try {
         await initiateEmailSignUp(auth, email, password);
+        // After sign-up, sign-in is usually automatic, but let's be explicit
+        await signInWithEmailAndPassword(auth, email, password);
       } catch (signUpError) {
         console.error("Failed to create user after initial sign-in failed:", signUpError);
       }
@@ -53,20 +55,24 @@ export default function LoginPage() {
   const router = useRouter();
   const auth = useAuth();
   const { user, isUserLoading } = useUser();
-  const [attemptedLogin, setAttemptedLogin] = React.useState(false);
+  const [isDemoUserEnsured, setIsDemoUserEnsured] = React.useState(false);
 
   React.useEffect(() => {
     // This effect ensures the default user exists for the demo.
     // It runs only once.
-    if (!auth || attemptedLogin) return;
+    if (!auth || isDemoUserEnsured) return;
     
-    setAttemptedLogin(true);
-    ensureUserExists(auth, defaultEmail, defaultPassword);
+    setIsDemoUserEnsured(true);
+    const setupDemoUser = async () => {
+      await ensureUserExists(auth, defaultEmail, defaultPassword);
+    }
+    setupDemoUser();
 
-  }, [auth, attemptedLogin]);
+  }, [auth, isDemoUserEnsured]);
 
   React.useEffect(() => {
     // This effect handles redirection based on user state.
+    // It will run after the demo user setup is complete.
     if (!isUserLoading && user) {
       router.push("/dashboard");
     }
@@ -74,6 +80,7 @@ export default function LoginPage() {
 
   const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!auth) return;
     const email = e.currentTarget.email.value;
     const password = e.currentTarget.password.value;
     initiateEmailSignIn(auth, email, password);
