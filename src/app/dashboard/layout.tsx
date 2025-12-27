@@ -89,10 +89,13 @@ export default function DashboardLayout({
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
-          <div className="flex items-center gap-2">
-            <FitKidzLogo className="w-10 h-10" />
-            <span className="text-lg font-semibold">FITKIDZ</span>
-          </div>
+          <Link href="/dashboard" className="flex items-center gap-2 overflow-hidden">
+            <FitKidzLogo className="w-10 h-10 shrink-0" />
+            <div className="flex flex-col whitespace-nowrap group-data-[state=collapsed]:w-0 group-data-[state=collapsed]:opacity-0 transition-all duration-300">
+                <span className="text-lg font-semibold">FITKIDZ</span>
+                <span className="text-[0.6rem] text-sidebar-foreground/70 tracking-wider uppercase">Play Hard, Shine Bright!</span>
+            </div>
+          </Link>
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
@@ -151,7 +154,10 @@ export default function DashboardLayout({
           <header className="flex items-center justify-between md:hidden mb-4">
              <Link href="/dashboard" className="flex items-center gap-2">
                 <FitKidzLogo className="w-8 h-8 text-primary" />
-                <span className="text-md font-semibold">FITKIDZ</span>
+                <div>
+                  <span className="text-md font-semibold">FITKIDZ</span>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wider -mt-0.5">Play Hard, Shine Bright!</p>
+                </div>
               </Link>
               <SidebarTrigger />
           </header>
