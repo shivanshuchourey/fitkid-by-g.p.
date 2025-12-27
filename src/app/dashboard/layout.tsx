@@ -41,7 +41,7 @@ import {
   SidebarTrigger,
   SidebarSeparator,
 } from "@/components/ui/sidebar";
-import { RainbowSchoolLogo } from "@/components/icons";
+import { FitKidzLogo } from "@/components/icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/firebase";
@@ -90,8 +90,8 @@ export default function DashboardLayout({
       <Sidebar>
         <SidebarHeader>
           <div className="flex items-center gap-2">
-            <RainbowSchoolLogo className="w-10 h-10" />
-            <span className="text-lg font-semibold">Genius' Planet</span>
+            <FitKidzLogo className="w-10 h-10" />
+            <span className="text-lg font-semibold">FITKIDZ</span>
           </div>
         </SidebarHeader>
         <SidebarContent>
@@ -150,8 +150,8 @@ export default function DashboardLayout({
         <div className="p-4 md:p-6 lg:p-8">
           <header className="flex items-center justify-between md:hidden mb-4">
              <Link href="/dashboard" className="flex items-center gap-2">
-                <RainbowSchoolLogo className="w-8 h-8 text-primary" />
-                <span className="text-md font-semibold">Genius' Planet</span>
+                <FitKidzLogo className="w-8 h-8 text-primary" />
+                <span className="text-md font-semibold">FITKIDZ</span>
               </Link>
               <SidebarTrigger />
           </header>

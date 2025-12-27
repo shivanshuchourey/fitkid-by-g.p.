@@ -12,8 +12,8 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: 'Genius\' Planet School - Education & Safety Redefined',
-  description: 'Genius\' Planet School: The Future of Learning, Today. Live classroom streaming, AI-powered tools, and seamless parent-teacher communication.',
+  title: 'FITKIDZ - Play Hard, Shine Bright!',
+  description: 'FITKIDZ: The Future of Learning, Today. Live classroom streaming, AI-powered tools, and seamless parent-teacher communication.',
 };
 
 export default function RootLayout({

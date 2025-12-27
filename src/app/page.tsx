@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { RainbowSchoolLogo } from "@/components/icons";
+import { FitKidzLogo } from "@/components/icons";
 import { useUser } from "@/firebase/provider";
 import { Auth, signInWithEmailAndPassword } from "firebase/auth";
 
@@ -86,7 +86,7 @@ export default function LoginPage() {
     return (
         <main className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
             <div className="flex flex-col items-center text-center">
-                <RainbowSchoolLogo className="h-24 w-auto animate-pulse" />
+                <FitKidzLogo className="h-24 w-auto animate-pulse" />
                 <p className="text-muted-foreground mt-4">Loading...</p>
             </div>
         </main>
@@ -96,11 +96,11 @@ export default function LoginPage() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
       <div className="flex flex-col items-center text-center mb-8">
-        <RainbowSchoolLogo className="h-24 w-auto" />
+        <FitKidzLogo className="h-24 w-auto" />
         <h1 className="text-4xl font-bold font-headline mt-4 text-foreground">
-          GENIUS' PLANET
+          FITKIDZ
         </h1>
-        <p className="text-muted-foreground tracking-widest">PLAY LEARN & GROW</p>
+        <p className="text-muted-foreground tracking-widest uppercase">Play Hard, Shine Bright!</p>
       </div>
       <Card className="w-full max-w-sm shadow-xl">
         <CardHeader>
@@ -139,7 +139,7 @@ export default function LoginPage() {
               Sign In
             </Button>
             <div className="text-center text-sm">
-                New to Genius' Planet School?{' '}
+                New to FITKIDZ?{' '}
                 <Link href="/dashboard/registration" className="underline text-accent">
                     Sign up for a new account
                 </Link>
